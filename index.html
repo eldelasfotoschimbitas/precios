@@ -1227,6 +1227,20 @@ main section.cat{border-top:0}
 @media (max-width:480px){.atajos div{gap:7px}.atajos a{padding:0 4px;font-size:.8rem;letter-spacing:0}}
 @media (max-width:370px){.atajos a{font-size:.74rem;padding:0 3px}}
 @media (min-width:900px){.atajos a{font-size:.95rem;min-height:44px}}
+/* ===== portada: fotos que se intercalan con fundido lento (una sola cargando a la vez) ===== */
+.hero .hero-foto .s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;
+  -webkit-mask-image:none!important;mask-image:none!important}
+.hero .hero-foto .s.on{opacity:1}
+.hero .hero-foto.es-edson .s{object-fit:contain;object-position:center bottom}
+/* el difuminado va en el contenedor, no en cada foto */
+.hero .hero-foto{-webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.6) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.6) 70%,transparent 100%)}
+@media (min-width:900px){
+  .hero .hero-foto .s{object-position:var(--pd,center 18%)}
+  .hero .hero-foto{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.04) 8%,rgba(0,0,0,.14) 16%,rgba(0,0,0,.32) 25%,rgba(0,0,0,.56) 34%,rgba(0,0,0,.8) 43%,#000 54%),linear-gradient(180deg,#000 70%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.04) 8%,rgba(0,0,0,.14) 16%,rgba(0,0,0,.32) 25%,rgba(0,0,0,.56) 34%,rgba(0,0,0,.8) 43%,#000 54%),linear-gradient(180deg,#000 70%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+}
 </style>
 </head>
 <body>
@@ -1273,7 +1287,7 @@ main section.cat{border-top:0}
 </div>
 
 <header class="hero">
-  <div class="hero-foto"><picture><img id="heroImg" src="img/m/hero-full.webp?v=2" alt="Retrato fotografiado por Edson Penagos" width="1350" height="1800" fetchpriority="high"></picture></div>
+  <div class="hero-foto" id="heroFoto"><img id="heroImg" class="s on" src="img/portada/22.webp?v=1" alt="Fotografía de Edson Penagos" width="720" height="900" fetchpriority="high" style="--pd:center 12%"><img class="s" data-src="img/portada/02.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 0%"><img class="s" data-src="img/portada/06.webp?v=1" alt="" width="1080" height="1440" decoding="async" style="--pd:center 14%"><img class="s" data-src="img/portada/16.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 18%"><img class="s" data-src="img/portada/04.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 45%"><img class="s" data-src="img/portada/01.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 10%"><img class="s" data-src="img/portada/18.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 0%"><img class="s" data-src="img/portada/12.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 14%"><img class="s" data-src="img/portada/03.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 18%"><img class="s" data-src="img/portada/11.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 22%"><img class="s" data-src="img/portada/21.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 0%"><img class="s" data-src="img/portada/20.webp?v=1" alt="" width="1080" height="1349" decoding="async" style="--pd:center 40%"><img class="s" data-src="img/portada/15.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 15%"><img class="s" data-src="img/portada/24.webp?v=1" alt="" width="1080" height="1349" decoding="async" style="--pd:center 0%"><img class="s" data-src="img/portada/09.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 22%"><img class="s" data-src="img/portada/10.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 12%"><img class="s" data-src="img/portada/07.webp?v=1" alt="" width="720" height="893" decoding="async" style="--pd:center 35%"><img class="s" data-src="img/portada/05.webp?v=1" alt="" width="720" height="960" decoding="async" style="--pd:center 18%"><img class="s" data-src="img/portada/25.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 8%"><img class="s" data-src="img/portada/13.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 40%"><img class="s" data-src="img/portada/08.webp?v=1" alt="" width="1080" height="1440" decoding="async" style="--pd:center 40%"><img class="s" data-src="img/portada/26.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 0%"><img class="s" data-src="img/portada/23.webp?v=1" alt="" width="1080" height="1349" decoding="async" style="--pd:center 55%"><img class="s" data-src="img/portada/27.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 20%"><img class="s" data-src="img/portada/19.webp?v=1" alt="" width="1080" height="1350" decoding="async" style="--pd:center 8%"><img class="s" data-src="img/portada/14.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 25%"><img class="s" data-src="img/portada/17.webp?v=1" alt="" width="720" height="900" decoding="async" style="--pd:center 10%"></div>
   <div class="wrap hero-grid">
   <div class="hero-texto">
     <h1><span class="l"><span>Edson</span></span> <span class="l"><span>Penagos</span></span></h1>
@@ -2176,6 +2190,40 @@ fetch("ig.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(d =
     el.appendChild(o);
     setTimeout(() => o.remove(), 650);
   });
+})();
+</script>
+<script id="portadaRota">
+/* portada: cada foto se ve ~6,5 s y se funde lento con la siguiente; carga solo la que sigue; se pausa si no se ve */
+(function(){
+  if (/[?&]portada=edson/.test(location.search)) return;
+  var foto = document.getElementById('heroFoto'); if (!foto) return;
+  var S = [].slice.call(foto.querySelectorAll('.s')); if (S.length < 2) return;
+  var VER = 6500, FUNDE = 2200, i = 0, t = null, ocupado = false, visible = true, listo = false;
+  var q = /[?&]ir=(\d+)/.exec(location.search);
+  if (q && S[+q[1]]) { S[0].classList.remove('on'); i = +q[1]; cargar(S[i]); S[i].classList.add('on'); }
+  function cargar(img){
+    if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+    return (img.decode ? img.decode() : Promise.resolve()).catch(function(){});
+  }
+  function ir(n){
+    if (ocupado || n === i) return;
+    ocupado = true; clearTimeout(t);
+    var a = S[i], b = S[n];
+    cargar(b).then(function(){
+      if (!b.naturalWidth) { S.splice(n, 1); if (n < i) i--; ocupado = false; programar(); return; }   // si una foto falla, se salta
+      i = n; a.style.zIndex = 1; b.style.zIndex = 2; b.classList.add('on');
+      var fin = function(){ a.classList.remove('on'); a.style.zIndex = ''; b.style.zIndex = ''; ocupado = false; cargar(S[(i + 1) % S.length]); programar(); };
+      if (b.animate) b.animate([{opacity:0}, {opacity:1}], {duration: FUNDE, easing:'ease-in-out'}).finished.then(fin, fin); else fin();
+    });
+  }
+  function programar(){ clearTimeout(t); if (listo && visible && !document.hidden) t = setTimeout(function(){ ir((i + 1) % S.length); }, VER); }
+  foto.addEventListener('click', function(){ ir((i + 1) % S.length); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; programar(); }, {threshold: .15}).observe(foto);
+  document.addEventListener('visibilitychange', programar);
+  window.__portada = {ir: ir, n: function(){ return S.length; }, actual: function(){ return i; }};
+  function arrancar(){ if (listo) return; listo = true; cargar(S[(i + 1) % S.length]); programar(); }
+  function esperar(){ if (!document.documentElement.classList.contains('intro')) arrancar(); else setTimeout(esperar, 300); }   // después de la entrada
+  if (document.readyState === 'complete') esperar(); else addEventListener('load', esperar);
 })();
 </script>
 </body>

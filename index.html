@@ -2199,12 +2199,12 @@ fetch("ig.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(d =
 })();
 </script>
 <script id="portadaRota">
-/* portada: cada foto se ve ~6,5 s y se funde lento con la siguiente; carga solo la que sigue; se pausa si no se ve */
+/* portada: cada foto dura 3 s en total (2,2 s quieta + 0,8 s de fundido); carga las 2 que siguen; se pausa si no se ve */
 (function(){
   if (/[?&]portada=edson/.test(location.search)) return;
   var foto = document.getElementById('heroFoto'); if (!foto) return;
   var S = [].slice.call(foto.querySelectorAll('.s')); if (S.length < 2) return;
-  var VER = 6500, FUNDE = 2200, i = 0, t = null, ocupado = false, visible = true, listo = false;
+  var VER = 2200, FUNDE = 800, i = 0, t = null, ocupado = false, visible = true, listo = false;
   var q = /[?&]ir=(\d+)/.exec(location.search);
   if (q && S[+q[1]]) { S[0].classList.remove('on'); i = +q[1]; cargar(S[i]); S[i].classList.add('on'); }
   function cargar(img){
@@ -2218,7 +2218,7 @@ fetch("ig.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(d =
     cargar(b).then(function(){
       if (!b.naturalWidth) { S.splice(n, 1); if (n < i) i--; ocupado = false; programar(); return; }   // si una foto falla, se salta
       i = n; a.style.zIndex = 1; b.style.zIndex = 2; b.classList.add('on');
-      var fin = function(){ a.classList.remove('on'); a.style.zIndex = ''; b.style.zIndex = ''; ocupado = false; cargar(S[(i + 1) % S.length]); programar(); };
+      var fin = function(){ a.classList.remove('on'); a.style.zIndex = ''; b.style.zIndex = ''; ocupado = false; cargar(S[(i + 1) % S.length]); cargar(S[(i + 2) % S.length]); programar(); };
       if (b.animate) b.animate([{opacity:0}, {opacity:1}], {duration: FUNDE, easing:'ease-in-out'}).finished.then(fin, fin); else fin();
     });
   }
@@ -2227,7 +2227,7 @@ fetch("ig.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(d =
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; programar(); }, {threshold: .15}).observe(foto);
   document.addEventListener('visibilitychange', programar);
   window.__portada = {ir: ir, n: function(){ return S.length; }, actual: function(){ return i; }};
-  function arrancar(){ if (listo) return; listo = true; cargar(S[(i + 1) % S.length]); programar(); }
+  function arrancar(){ if (listo) return; listo = true; cargar(S[(i + 1) % S.length]); cargar(S[(i + 2) % S.length]); programar(); }
   function esperar(){ if (!document.documentElement.classList.contains('intro')) arrancar(); else setTimeout(esperar, 300); }   // después de la entrada
   if (document.readyState === 'complete') esperar(); else addEventListener('load', esperar);
 })();

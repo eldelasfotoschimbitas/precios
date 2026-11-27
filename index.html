@@ -1814,7 +1814,8 @@ const pista = document.getElementById("pista"), cuadrosEl = document.getElementB
   let x = 0, v = BASE, mitad = 1, t0 = performance.now(), activo = true;
   let arr = false, px = 0, tp = 0, recorrido = 0, quieto = 0;
   const medir = () => { mitad = pista.scrollWidth / 2 || 1; };
-  medir(); addEventListener("resize", medir); addEventListener("load", medir);
+  medir(); addEventListener("load", medir);
+  { let ancho = innerWidth; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; medir(); } }); }   // al bajar en el celular solo cambia el alto
   const envolver = () => { if (x <= -mitad) x += mitad; else if (x > 0) x -= mitad; };
   function tick(t){
     const dt = Math.min(.05, (t - t0) / 1000); t0 = t;
@@ -1937,32 +1938,37 @@ if (RESENAS.length) {
 })();
 
 /* "Ver más" en listas largas */
+/* rendimiento: primero se escribe todo, luego se mide todo junto y al final se escribe; intercalar
+   leer/escribir tarjeta por tarjeta obligaba a recalcular la página entera decenas de veces al cargar */
 function medirDetalles(){
+  const L = [];
   document.querySelectorAll(".copia").forEach(card => {
     const d = card.querySelector(".detalle"), b = card.querySelector(".ver-mas"); if (!d || !b) return;
     if (card.classList.contains("abierta")) return;
-    d.classList.remove("cabe", "corta");
-    const sobra = d.scrollHeight - d.clientHeight;
-    const corta = sobra > parseFloat(getComputedStyle(d).fontSize) * 2.2;   // más de ~1,5 renglones escondidos
-    d.classList.add(corta ? "corta" : "cabe"); b.hidden = !corta;
+    d.classList.remove("cabe", "corta"); L.push([d, b]);
   });
+  const cortas = L.map(([d]) => d.scrollHeight - d.clientHeight > parseFloat(getComputedStyle(d).fontSize) * 2.2);   // más de ~1,5 renglones escondidos
+  L.forEach(([d, b], k) => { d.classList.add(cortas[k] ? "corta" : "cabe"); b.hidden = !cortas[k]; });
 }
 function igualar(){
-  const igual = (els) => {
-    els = els.filter(e => e && !e.closest(".copia.abierta"));
-    els.forEach(e => e.style.minHeight = "");
-    const max = Math.max(0, ...els.map(e => e.offsetHeight));   // offsetHeight: sin la escala de las animaciones de entrada
-    els.forEach(e => e.style.minHeight = max + "px");
+  const igual = (listas) => {
+    listas = listas.map(els => els.filter(e => e && !e.closest(".copia.abierta")));
+    listas.forEach(els => els.forEach(e => e.style.minHeight = ""));
+    const max = listas.map(els => Math.max(0, ...els.map(e => e.offsetHeight)));   // offsetHeight: sin la escala de las animaciones de entrada
+    listas.forEach((els, k) => els.forEach(e => e.style.minHeight = max[k] + "px"));
   };
   /* en PC todas las tarjetas iguales; en celular (dos columnas) de a dos por fila, si no quedan huecos enormes */
   const grupos = [];
   if (innerWidth > 640) grupos.push([...document.querySelectorAll(".copia")]);
   else document.querySelectorAll(".copias").forEach(g => { const c = [...g.children]; for (let i = 0; i < c.length; i += 2) grupos.push(c.slice(i, i + 2)); });
-  grupos.forEach(cards => ["h3", ".claves", ".caja-precio"].forEach(s => igual(cards.map(c => c.querySelector(s)))));
-  grupos.forEach(cards => igual(cards));
+  igual(grupos.flatMap(cards => ["h3", ".claves", ".caja-precio"].map(s => cards.map(c => c.querySelector(s)))));
+  igual(grupos);
 }
 function ajustar(){ medirDetalles(); igualar(); }
-ajustar(); addEventListener("load", ajustar); addEventListener("resize", ajustar);
+ajustar(); addEventListener("load", ajustar);
+/* en el celular "resize" salta al bajar (se esconde la barra del navegador): solo el ancho cambia las tarjetas */
+{ let ancho = innerWidth, pend = 0;
+  addEventListener("resize", () => { if (innerWidth === ancho) return; ancho = innerWidth; cancelAnimationFrame(pend); pend = requestAnimationFrame(ajustar); }); }
 document.addEventListener("click", e => {
   const b = e.target.closest(".ver-mas"); if (!b) return;
   const card = b.closest(".copia"), abierta = card.classList.toggle("abierta");
@@ -2025,7 +2031,9 @@ const nativo = CSS.supports("(animation-timeline: view()) and (animation-range: 
 let pendiente = false;
 if (!nativo) addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { avanzar(); pendiente = false; }); } }, {passive:true}); if (!nativo) avanzar();
 
-/* puntos de los carruseles */
+/* puntos de los carruseles; las medidas iniciales de todos se leen juntas y luego se escriben (antes cada
+   sección obligaba a recalcular estilos de toda la página) */
+const carruselesInicio = [];
 document.querySelectorAll("section.cat").forEach(sec => {
   const tira = sec.querySelector(".copias"), puntos = sec.querySelector(".puntos");
   if (!tira || !puntos) return;
@@ -2038,13 +2046,18 @@ document.querySelectorAll("section.cat").forEach(sec => {
   }, {passive:true});
   const mas = sec.querySelector(".mas");
   const alFinal = () => mas && mas.classList.toggle("fin", tira.scrollLeft + tira.clientWidth >= tira.scrollWidth - 30);
-  tira.addEventListener("scroll", alFinal, {passive:true}); alFinal();
+  tira.addEventListener("scroll", alFinal, {passive:true});
+  carruselesInicio.push(() => {   // lee ahora, devuelve lo que hay que escribir
+    const fin = !!mas && tira.scrollLeft + tira.clientWidth >= tira.scrollWidth - 30;
+    const foto = mas && tira.querySelector(".foto"), alto = foto ? (foto.offsetTop + foto.offsetHeight / 2) + "px" : null;
+    return () => { if (mas) mas.classList.toggle("fin", fin); if (alto) sec.querySelector(".carrusel").style.setProperty("--alto-foto", alto); };
+  });
   if (mas) {
-    const foto = tira.querySelector(".foto"); if (foto) sec.querySelector(".carrusel").style.setProperty("--alto-foto", (foto.offsetTop + foto.offsetHeight / 2) + "px");
     mas.addEventListener("click", () => { const w = cards[0].offsetWidth + 18; tira.scrollBy({left: w, behavior: reducido ? "auto" : "smooth"}); });
   }
   bs.forEach((b, k) => b.addEventListener("click", () => tira.scrollTo({left: cards[k].offsetLeft - (tira.clientWidth - cards[k].offsetWidth) / 2, behavior: reducido ? "auto" : "smooth"})));
 });
+carruselesInicio.map(leer => leer()).forEach(escribir => escribir());
 
 /* al llegar desde el panel, la sección destella */
 document.addEventListener("click", e => {

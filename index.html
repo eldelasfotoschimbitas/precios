@@ -1246,6 +1246,60 @@ main section.cat{border-top:0}
     -webkit-mask-composite:source-in;mask-composite:intersect}
   .hero .hero-foto .s{object-position:var(--pd,center 18%)}
 }
+/* ===== PC grande (>=1180px): portada ordenada =====
+   foto 4:5 a la altura de la pantalla (sin tope de 940px) pegada a la derecha;
+   el texto es UN bloque alineado a la izquierda y centrado en el espacio libre que deja la foto
+   (antes: columna centrada en 58vw -> franjas vacías a la izquierda y entre texto y foto) */
+@media (min-width:1180px){
+  .hero{--alto:max(560px,calc(100vh - 190px));--fh:calc(var(--alto) + 70px);--fw:min(calc(var(--fh) * .8),56vw);padding-bottom:30px}
+  .hero .hero-foto{width:var(--fw);height:auto;aspect-ratio:4/5}
+  .hero .hero-grid.wrap{width:calc(100% - var(--fw) + 110px);max-width:none;min-height:calc(var(--alto) - 10px);margin:0;
+    padding:48px 32px 56px 76px!important;display:flex!important;flex-direction:row;align-items:center;justify-content:center;
+    text-align:left;background:none;border:0;border-radius:0;box-shadow:none}
+  .hero .hero-grid.wrap .hero-texto{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0;align-items:center;justify-items:start;
+    width:fit-content;max-width:100%}
+  .hero .hero-texto > *{grid-column:1 / -1}
+  /* nombre en una sola línea, tamaño según ancho y alto de la pantalla */
+  .hero h1{white-space:nowrap;font-size:clamp(4.4rem,min(6vw,12.5vh),9.5rem);line-height:.95;max-width:none}
+  .hero .quien{margin-top:10px;font-size:1.02rem;letter-spacing:.03em}
+  .hero p.lead{max-width:50ch;margin:18px 0 28px;font-size:1.2rem;line-height:1.55}
+  /* acciones: 2 botones principales + 2 enlaces, en una fila */
+  .hero .ctas{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:12px 14px;max-width:none;margin:0}
+  .hero .ctas .btn{min-height:52px;padding:0 26px;font-size:1rem}
+  .hero .ctas .cta-wa{order:2;border:0;background:linear-gradient(135deg,#c50337,#8c0024);color:#fff;box-shadow:0 8px 24px rgba(197,3,55,.35)}
+  .hero .ctas .cta-wa:hover{background:linear-gradient(135deg,#d80a42,#a1002a)}
+  .hero .ctas .cta-fecha{order:3}.hero .ctas .cta-ig{order:4}
+  .hero .ctas .cta-fecha,.hero .ctas .cta-ig{min-height:44px;padding:0 6px;border:0;background:none;box-shadow:none;color:#f4f1ea;font-weight:600;
+    text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:6px;text-decoration-thickness:1px}
+  .hero .ctas .cta-fecha::after{content:"→";margin-left:2px}
+  .hero .ctas .cta-ig::after{content:"↗";margin-left:2px}
+  .hero .ctas .cta-fecha:hover,.hero .ctas .cta-ig:hover{background:none;text-decoration-color:#f34c5f;color:#fff}
+  /* ¿Qué celebras?: título con línea y los 6 botones en una fila */
+  .hero .atajos{justify-self:stretch;margin:34px 0 0;text-align:left}
+  .hero .atajos > span{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .hero .atajos > span::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+  .hero .atajos div{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;max-width:none;margin:0}
+  .hero .atajos a{min-height:44px;padding:0 20px;font-size:.95rem}
+  /* pie: seguidores a la izquierda, redes a la derecha, con línea arriba */
+  .hero .hero-texto > .prueba,.hero .hero-texto > .redes-top{margin:28px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);align-self:stretch;display:flex;align-items:center}
+  .hero .hero-texto > .prueba{grid-column:1;justify-self:stretch;justify-content:flex-start;font-size:.95rem}
+  .hero .hero-texto > .redes-top{grid-column:2;justify-self:stretch;justify-content:flex-end;gap:8px;padding-left:28px}
+  .hero .redes-top{flex-wrap:nowrap}
+  .hero .redes-top a{width:42px;height:42px;flex:none}
+  .hero .redes-top svg{width:19px;height:19px}
+  .hero .redes-top .wa-logo{width:26px;height:26px}
+  .hero .tira-zona{margin-top:-30px}
+}
+/* portátil (1180-1439px): los 2 enlaces van en su propia fila, cada uno debajo de un botón; botones algo más compactos */
+@media (min-width:1180px) and (max-width:1439px){
+  .hero .ctas{display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px 14px}
+  .hero .ctas .btn{padding:0 22px}
+  .hero .ctas .cta-fecha,.hero .ctas .cta-ig{justify-self:start;min-height:36px;padding:0 4px;font-size:.95rem}
+  .hero .ctas .cta-fecha{order:3;margin-left:18px}.hero .ctas .cta-ig{order:4;margin-left:18px}
+  .hero .atajos{margin-top:28px}
+  .hero .atajos a{padding:0 16px;font-size:.9rem}
+  .hero .hero-texto > .prueba{font-size:.9rem}
+}
 /* ===== fin portada ===== */
 </style>
 </head>
@@ -1301,9 +1355,9 @@ main section.cat{border-top:0}
     <p class="lead">Fotografía, video y dron para XV años, grados, bodas, sesiones y carreras. Aquí están todos mis paquetes con precio, para que elijas sin rodeos.</p>
     <div class="ctas">
       <a class="btn btn-osc" href="#categorias">Ver categorías y precios</a>
-      <a class="btn btn-linea" href="https://www.instagram.com/eldelasfotoschimbitas/" target="_blank" rel="noopener">Ver mi Instagram</a>
-      <a class="btn btn-linea solo-desk" href="#reservar">Cotizar mi fecha</a>
-      <a class="btn btn-linea solo-desk" href="https://wa.me/573133469261?text=Hola%20Edson%2C%20vi%20tus%20precios%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn btn-linea cta-ig" href="https://www.instagram.com/eldelasfotoschimbitas/" target="_blank" rel="noopener">Ver mi Instagram</a>
+      <a class="btn btn-linea solo-desk cta-fecha" href="#reservar">Cotizar mi fecha</a>
+      <a class="btn btn-linea solo-desk cta-wa" href="https://wa.me/573133469261?text=Hola%20Edson%2C%20vi%20tus%20precios%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
     <nav class="atajos" aria-label="¿Qué celebras?"><span>¿Qué celebras?</span><div><a href="#xv" data-menu="xv">XV años</a><a href="#xv" data-menu="boda">Boda</a><a href="#grados">Grado</a><a href="#sesiones">Sesión de fotos</a><a href="#eventos" data-menu="evento">Evento</a><a href="#deportivo">Carrera</a></div></nav>
     <p class="prueba"><b data-ig="seguidores">7.400+</b> seguidores en Instagram <i></i> <b data-ig="publicaciones">400+</b> trabajos publicados</p>

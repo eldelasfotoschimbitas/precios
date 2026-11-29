@@ -1301,6 +1301,41 @@ main section.cat{border-top:0}
   .hero .hero-texto > .prueba{font-size:.9rem}
 }
 /* ===== fin portada ===== */
+
+/* ===== pantallas grandes: toda la página crece pareja =====
+   Las letras van en rem, así que subir la letra base las agranda todas; los anchos (columna, tarjetas,
+   separaciones) también pasan a rem para que crezcan al mismo ritmo y no quede una columna angosta en el centro. */
+@media (min-width:1700px){
+  html{font-size:clamp(16px,calc(.55vw + 6.6px),21px)}
+  body{font-size:1.125rem}
+  .wrap{max-width:97.5rem;padding:0 3rem}
+  .indice ul{max-width:97.5rem}
+  .copias{gap:2.75rem 2.125rem}
+  .copias > .copia{flex-basis:17.5rem;max-width:21.875rem}
+  .tamanos{gap:.9rem}
+  .reglas{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 2.2rem}
+  .banda-tx{width:min(100%,46rem)}
+  .sobre{grid-template-columns:19rem minmax(0,1fr);gap:2.8rem}
+  .banda{margin-left:max(16px,calc((100vw - 97.5rem)/2));margin-right:max(16px,calc((100vw - 97.5rem)/2))}
+  .hero .ctas .btn{min-height:2.9rem;padding:0 1.5rem}
+  .hero .ctas .cta-fecha,.hero .ctas .cta-ig{min-height:2.4rem;padding:0 .4rem}
+  .hero .redes-top a{width:2.5rem;height:2.5rem}
+  .hero .redes-top svg{width:1.1rem;height:1.1rem}
+}
+/* tarjetas: con 5, 6 o 9 opciones van de a 3 por fila (3+2, 3x2, 3x3) en vez de dejar una o dos sueltas abajo */
+@media (min-width:1400px){
+  .copias:has(> .copia:nth-child(5):last-child),
+  .copias:has(> .copia:nth-child(6):last-child),
+  .copias:has(> .copia:nth-child(9):last-child){max-width:70rem;margin-inline:auto}
+}
+/* tamaños de impresión/retablo: 5 por fila y la fila incompleta va centrada, no pegada a la izquierda */
+@media (min-width:1000px){
+  .tamanos{display:flex;flex-wrap:wrap;justify-content:center}
+  .tamanos > .tam{flex:0 0 calc((100% - 4 * 14px) / 5);min-width:0}
+}
+@media (min-width:1700px){
+  .tamanos > .tam{flex-basis:calc((100% - 4 * .9rem) / 5)}
+}
 </style>
 </head>
 <body>
@@ -1364,7 +1399,7 @@ main section.cat{border-top:0}
     <div class="redes-top">
       <a href="https://www.instagram.com/eldelasfotoschimbitas/" target="_blank" rel="noopener" aria-label="Instagram @eldelasfotoschimbitas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.6 2.2-5.7 5.7-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.6 2.2 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.6-2.2 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2.2-5.6-5.7-5.7-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.5.1 3.8 1.3 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.3.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9-.1-1-.1-1.3-.1-4s0-2.9.1-4C4.2 5.4 5.4 4.2 8 4.1c1 0 1.3-.1 4-.1z"/></svg></a>
       <a href="https://www.tiktok.com/@fotos.chimbitas" target="_blank" rel="noopener" aria-label="TikTok @fotos.chimbitas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg></a>
-      <a href="https://wa.me/573133469261" target="_blank" rel="noopener" aria-label="WhatsApp +57 313 346 9261"><img src="img/wa.webp" alt="" width="72" height="72" class="wa-logo"></a>
+      <a href="https://wa.me/573133469261" target="_blank" rel="noopener" aria-label="WhatsApp +57 313 346 9261"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4z"/><path d="M9.1 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.2s1 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2z"/></svg></a>
       <a href="#portafolio" aria-label="Galería de trabajos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-1.8a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/></svg></a>
     </div>
   </div>

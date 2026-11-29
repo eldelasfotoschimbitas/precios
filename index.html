@@ -1336,6 +1336,34 @@ main section.cat{border-top:0}
 @media (min-width:1700px){
   .tamanos > .tam{flex-basis:calc((100% - 4 * .9rem) / 5)}
 }
+
+/* ===== portada: los botones "saltan" en ola cada 6 s: crecen, brillan, les cruza un destello y vuelven =====
+   Se usa `scale` (no `transform`) para no pisar el hover; arranca cuando termina la entrada y se pausa si la portada no se ve. */
+.hero .ctas .btn,.hero .atajos a{animation:salta 6s ease-in-out calc(1.2s + var(--n,0) * .12s) infinite}
+.hero .atajos a{position:relative;overflow:hidden;isolation:isolate}
+.hero .ctas .btn::before,.hero .atajos a::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);translate:-130% 0;
+  animation:barre 6s ease-in-out calc(1.2s + var(--n,0) * .12s) infinite}
+.hero .ctas .cta-wa{--n:1}.hero .ctas .cta-fecha{--n:2}.hero .ctas .cta-ig{--n:3}
+.hero .atajos a:nth-child(1){--n:4}.hero .atajos a:nth-child(2){--n:5}.hero .atajos a:nth-child(3){--n:6}
+.hero .atajos a:nth-child(4){--n:7}.hero .atajos a:nth-child(5){--n:8}.hero .atajos a:nth-child(6){--n:9}
+@keyframes salta{
+  0%,10%,100%{scale:1;filter:none}
+  3.5%{scale:1.13;filter:brightness(1.22) drop-shadow(0 0 12px rgba(243,76,95,.85))}
+  6.5%{scale:.97;filter:brightness(1.04) drop-shadow(0 0 3px rgba(243,76,95,.3))}
+}
+@keyframes barre{0%,1.5%{translate:-130% 0}9%,100%{translate:130% 0}}
+/* celular: los botones van a todo lo ancho; crecen menos para no salirse de la pantalla */
+@media (max-width:899px){.hero .ctas .btn{animation-name:salta-chico}}
+@keyframes salta-chico{
+  0%,10%,100%{scale:1;filter:none}
+  3.5%{scale:1.05;filter:brightness(1.18) drop-shadow(0 0 10px rgba(243,76,95,.8))}
+  6.5%{scale:.985;filter:brightness(1.03) drop-shadow(0 0 3px rgba(243,76,95,.3))}
+}
+@media (min-width:1180px){.hero .ctas .cta-fecha::before,.hero .ctas .cta-ig::before{display:none}}   /* en PC son enlaces de texto: solo saltan */
+.intro .hero .ctas .btn,.intro .hero .atajos a,.intro .hero .ctas .btn::before,.intro .hero .atajos a::before,
+.hero-quieta .hero .ctas .btn,.hero-quieta .hero .atajos a,.hero-quieta .hero .ctas .btn::before,.hero-quieta .hero .atajos a::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.hero .ctas .btn,.hero .atajos a,.hero .ctas .btn::before,.hero .atajos a::before{animation:none}}
 </style>
 </head>
 <body>
@@ -2332,6 +2360,11 @@ fetch("ig.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(d =
   function arrancar(){ if (listo) return; listo = true; cargar(S[(i + 1) % S.length]); cargar(S[(i + 2) % S.length]); programar(); }
   function esperar(){ if (!document.documentElement.classList.contains('intro')) arrancar(); else setTimeout(esperar, 300); }   // después de la entrada
   if (document.readyState === 'complete') esperar(); else addEventListener('load', esperar);
+})();
+/* los botones de la portada solo "saltan" mientras la portada se ve (ahorra batería en el celular) */
+(function(){
+  var hero = document.querySelector('.hero'); if (!hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){ document.documentElement.classList.toggle('hero-quieta', !es[0].isIntersecting); }).observe(hero);
 })();
 </script>
 </body>

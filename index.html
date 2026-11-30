@@ -1779,7 +1779,7 @@ function lista(inc){ return inc ? `<ul>${inc.map(x => `<li>${esc(x)}</li>`).join
 function copias(c){
   return `<div class="carrusel"><div class="copias">${c.items.map(it => `
     <article class="copia aparece${RECO[c.id] === it.n ? " reco" : ""}">
-      ${it.img ? `<div class="foto"><span class="recorte"><img src="img/m/${it.img}.webp?v=6" alt="${esc(it.n)}" loading="lazy" decoding="async" width="600" height="750">${it.vid ? `<video class="demo" muted playsinline loop preload="none" data-src="vid/${it.vid}.mp4?v=1" aria-label="Video de muestra: ${esc(it.n)}"></video><span class="demo-et">▶ demo</span>` : ""}</span>${it.d ? `<span class="marca" aria-label="descuento ${it.d}">${it.d}</span>` : ""}</div>` : `<div class="foto sinfoto" aria-hidden="true">${ICONO[it.icono] || ""}<span>A la medida</span></div>`}
+      ${it.img ? `<div class="foto"><span class="recorte"><img src="img/m/${it.img}.webp?v=7" alt="${esc(it.n)}" loading="lazy" decoding="async" width="600" height="750">${it.vid ? `<video class="demo" muted playsinline loop preload="none" data-src="vid/${it.vid}.mp4?v=1" aria-label="Video de muestra: ${esc(it.n)}"></video><span class="demo-et">▶ demo</span>` : ""}</span>${it.d ? `<span class="marca" aria-label="descuento ${it.d}">${it.d}</span>` : ""}</div>` : `<div class="foto sinfoto" aria-hidden="true">${ICONO[it.icono] || ""}<span>A la medida</span></div>`}
       ${RECO[c.id] === it.n ? `<span class="sello-reco">Recomendado</span>` : ""}<span class="etq">${esc(c.titulo)}</span>
       <h3>${esc(it.n)}</h3>${it.t ? `<div class="tipo">${esc(it.t)}</div>` : ""}
       ${claves(it, c.id)}${cajaPrecio(it)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
@@ -1794,7 +1794,7 @@ function copias(c){
 function filas(c){
   return `<div class="lista">${c.items.map(it => `
     <article class="fila">
-      ${it.img ? `<img class="mini" src="img/m/${it.img}.webp" alt="" loading="lazy">` : ""}
+      ${it.img ? `<img class="mini" src="img/m/${it.img}.webp?v=7" alt="" loading="lazy">` : ""}
       <h3>${esc(it.n)}${it.d ? `<span class="marca-f" aria-label="descuento ${it.d}">${it.d}</span>` : ""}</h3>
       ${precio(it)}
       <p class="desc">${esc(it.desc)}</p>
@@ -1805,7 +1805,7 @@ function filas(c){
 }
 function tamanos(c){
   return c.grupos.map(g => `<h3 class="sub">${g.sub}</h3><div class="tamanos">${g.items.map(([m,p,img]) =>
-    `<div class="tam aparece"><img src="img/m/${img}.webp" decoding="async" alt="${g.sub} ${m}" loading="lazy"><span class="medida">${m}</span><b>${p}</b><a class="pedir" href="${waLink(g.sub.replace(/ones$/,"ón").replace(/s$/,"") + " " + m, p)}" target="_blank" rel="noopener">Pedir</a></div>`
+    `<div class="tam aparece"><img src="img/m/${img}.webp?v=7" decoding="async" alt="${g.sub} ${m}" loading="lazy"><span class="medida">${m}</span><b>${p}</b><a class="pedir" href="${waLink(g.sub.replace(/ones$/,"ón").replace(/s$/,"") + " " + m, p)}" target="_blank" rel="noopener">Pedir</a></div>`
   ).join("")}</div>`).join("")
   + `<p class="aviso">Se manda a imprimir con el 50% y se entrega al pagar el resto. <a href="${waLink("Impresiones / retablos","")}" target="_blank" rel="noopener">Pedir impresiones por WhatsApp</a></p>`;
 }

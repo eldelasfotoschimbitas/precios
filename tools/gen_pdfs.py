@@ -20,7 +20,7 @@ CONDICIONES = {
     "sesiones": ["Sesión de 1 a 3 horas. Cada hora adicional: $30.000.",
                  "Reservas con el 40% de adelanto (va al total).",
                  "Entrega en 1 a 2 semanas por Google Drive, disponible 7 días."],
-    "grados": ["Precio por persona, para grupos de más de 20.",
+    "grados": ["Precio por persona, grupos de 20 o más. Dron y letrero (Plus y estola): grupo completo y todos con pago completo.",
                "Las impresiones se mandan a hacer con el 50% y se entregan al pagar el resto.",
                "Entrega digital en 1 a 2 semanas."],
     "deportivo": ["Los corredores compran sus fotos en línea con reconocimiento de rostro.",
@@ -88,7 +88,7 @@ def page(cat, it, otras):
     strike = f'<s>{esc(it["s"])}</s>' if it.get("s") else ""
     por = f'<div class="por">{esc(it["por"])}</div>' if it.get("por") else ""
     desc = f'<p class="desc">{esc(it["desc"])}</p>' if it.get("desc") else ""
-    inc = "".join(f"<li>{esc(x)}</li>" for x in it.get("inc") or [])
+    inc = "".join(f"<li>{esc(x)}</li>" for x in it.get("inc") or [] if not x.startswith("Grupo completo:"))  # grados: la condición va en el pie
     ancha = " ancha" if it.get("ar") else ""
     otras_html = ""
     if otras:

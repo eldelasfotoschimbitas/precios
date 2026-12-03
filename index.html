@@ -1338,6 +1338,18 @@ main section.cat{border-top:0}
   .tamanos > .tam{flex-basis:calc((100% - 4 * .9rem) / 5)}
 }
 
+/* ===== regalos en vez de descuentos + aliados ===== */
+.caja-precio .regalos{display:block;margin-top:3px;font-size:.86rem;font-weight:700;color:#f3c26b}
+.copia .marca.regalo{background:linear-gradient(135deg,#f3c26b,#e0953a);color:#2a1606}
+.copia .incluye.reg{color:#f3c26b}
+.copia ul.reg li::before{content:"🎁";border:0;transform:none;rotate:none;width:auto;height:auto;top:.05em;left:-2px;font-size:.78em}
+.copia ul.reg small{color:var(--gris);font-weight:500;white-space:nowrap}
+.aliados{max-width:820px;margin:26px auto 0;padding:16px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(243,194,107,.14),rgba(197,3,55,.12));border:1px solid rgba(243,194,107,.45);display:flex;gap:16px;align-items:center;text-align:left}
+.aliados-t{flex:none;padding:6px 12px;border-radius:999px;background:#f3c26b;color:#2a1606;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.aliados p{margin:0;font-size:1rem;line-height:1.5;color:var(--tinta)}
+.aliados b{color:#fff}
+@media (max-width:640px){.aliados{flex-direction:column;align-items:flex-start;gap:10px;margin:18px 0 0;padding:14px 16px}.aliados p{font-size:.92rem}}
+
 /* ===== portada: los botones "saltan" en ola cada 6 s: crecen, brillan, les cruza un destello y vuelven =====
    Se usa `scale` (no `transform`) para no pisar el hover; arranca cuando termina la entrada y se pausa si la portada no se ve. */
 .hero .ctas .btn,.hero .atajos a{animation:salta 6s ease-in-out calc(1.2s + var(--n,0) * .12s) infinite}
@@ -1611,7 +1623,7 @@ main section.cat{border-top:0}
     <div class="regla"><h3>Entrega</h3><p>Entre 1 y 2 semanas, por link en la nube. El link dura 7 días: descarga tus fotos apenas llegue. Si en una semana no eliges tus fotos, las elijo yo para no retrasarte.</p></div>
     <div class="regla"><h3>Edición</h3><p>Las sesiones llevan retoque de piel y ajuste fino de luz y color. Los eventos llevan corrección general; retoques avanzados se cotizan aparte.</p></div>
     <div class="regla"><h3>Horas extra</h3><p>En sesiones la base es de 3 horas y cada hora adicional vale $30.000.</p></div>
-    <div class="regla"><h3>Fuera de Málaga</h3><p>Los precios son para el casco urbano de Málaga. Para veredas, alrededores u otros municipios se cobra aparte el transporte y los viáticos, según el lugar. Solo los paquetes que dicen «transporte incluido» o «viáticos incluidos» ya lo traen.</p></div>
+    <div class="regla"><h3>Fuera de Málaga</h3><p>Los precios son para el casco urbano de Málaga. Para veredas, alrededores u otros municipios se cobra aparte el transporte y los viáticos, según el lugar. Si el viaje pasa de 2 horas (solo ida), se suman $50.000 por desplazamiento. Solo los paquetes que dicen «transporte incluido» o «viáticos incluidos» ya lo traen.</p></div>
     <div class="regla"><h3>Letras y letrero</h3><p>El letrero o las letras se incluyen como alquiler. El transporte hasta el lugar del evento se cobra aparte.</p></div>
     <div class="regla"><h3>Cambios de fecha</h3><p>La reserva no se devuelve, pero puedes reagendar una vez. Una segunda reprogramación se cobra como sesión nueva.</p></div>
     <div class="regla"><h3>Archivos RAW</h3><p>Por lo general no se entregan. Si los necesitas, se cobran aparte.</p></div>
@@ -1658,59 +1670,49 @@ const WA = "https://wa.me/573133469261?text=";
 
 /* Cada categoría: tipo "copias" (paquetes con foto) o "lista" (filas de precio). */
 const CATS = [
- {id:"xv", nav:"Todo incluido", titulo:"Todo Incluido", linea:"Para XV años, bodas y eventos grandes: foto, video, dron e impresiones en un solo paquete. Todos traen video previo con dron, y los combos con fotos de más de $1.000.000 incluyen también todas las fotos sin editar.", tipo:"copias", items:[
-  {img:"nocturna", n:"Combo Deluxe", t:"Fotografía + video", d:"-15%", s:"$3.220.000", p:"$2.740.000", inc:["Sesión previa de 35 fotos editadas", "250 fotos editadas del evento", "Video principal 4K con dron: tráiler 1 min + resumen 7–15 min", "Video previo con dron (~30 s) + 3 fotos con dron (pre-15 o preboda)", "70 impresas 10×15 + retablo 100×80", "Invitación virtual temática incluida: $130.000 en el paquete (normal $170.000)", "Todas las fotos sin editar"]},
-  {img:"rosa", n:"Completo Foto + Video", t:"Fotografía + video", d:"-12%", s:"$2.630.000", p:"$2.310.000", inc:["Sesión previa de 25 fotos editadas", "150 fotos editadas del evento", "Video 4K con dron: tráiler 1 min + resumen 7–15 min", "Video previo con dron (~30 s) + 3 fotos con dron (pre-15 o preboda)", "30 impresas 10×15 + retablo 100×80", "Todas las fotos sin editar"]},
-  {img:"xv_ventana", n:"Combo Video + 100 Fotos + Sesión", t:"Fotografía + video", d:"-10%", s:"$2.058.000", p:"$1.855.000", inc:["Sesión previa de 18 fotos editadas (pre-15, preboda o post-boda)", "100 fotos editadas del evento", "Video: tráiler 1 min + resumen 7–15 min", "Entrega en 4K, color y audio profesional", "De regalo: video previo con dron (~30 s) + 3 fotos con dron", "30 impresas 10×15 + retablo 100×80", "Todas las fotos sin editar"]},
-  {img:"roja", n:"Fotografía Completa", t:"Fotografía + video previo", d:"-12%", s:"$1.660.000", p:"$1.460.000", inc:["Sesión previa de 30 fotos editadas (1–3 horas)", "200 fotos editadas del evento", "Video previo con dron (~30 s) + 3 fotos con dron (pre-15 o preboda)", "60 impresas 10×15 + retablo 100×80", "Todas las fotos sin editar"]},
-  {img:"boda-manos", n:"Combo Video + 60 Fotos", t:"Fotografía + video", d:"-9%", s:"$1.530.000", p:"$1.380.000", inc:["60 fotos editadas del evento", "Video: tráiler 1 min + resumen 7–15 min", "Entrega en 4K, color y audio profesional", "Video previo con dron (~30 s) + 3 fotos con dron (pre-15 o preboda)", "Todas las fotos sin editar"]},
-  {img:"sombrero2", n:"Combo Premium", t:"Fotografía + video previo", d:"-11%", s:"$1.375.000", p:"$1.215.000", inc:["Sesión previa de 25 fotos editadas", "150 fotos editadas del evento", "Video previo con dron (~30 s) + 3 fotos con dron (pre-15 o preboda)", "50 impresas 10×15 + retablo 100×80", "Todas las fotos sin editar"]},
-  {img:"celeste", n:"Combo Plus", t:"Fotografía + video previo", d:"-9%", s:"$1.190.000", p:"$1.080.000", inc:["Sesión previa de 20 fotos editadas", "100 fotos editadas del evento", "Video previo con dron (~30 s) + 3 fotos con dron (pre-15 o preboda)", "30 impresas 10×15 + retablo 100×80", "Todas las fotos sin editar"]},
-  {img:"v_xv_evento", n:"Video de Evento", t:"Solo video", p:"$1.065.000", inc:["Cobertura completa del evento", "Tráiler 1 min + resumen 7–15 min", "Entrega en 4K, color y audio profesional", "Tomas aéreas con dron", "Video previo con dron (~30 s) + 3 fotos con dron (pre-15 o preboda)"]},
-  {img:"sombrero1", n:"Combo Básico", t:"Fotografía + video previo", d:"-6%", s:"$910.000", p:"$855.000", inc:["Sesión previa de 15 fotos editadas", "50 fotos editadas del evento", "Video previo con dron (~30 s) + 3 fotos con dron (pre-15 o preboda)", "20 impresas 10×15 + retablo 100×80"]}
+ {id:"xv", nav:"Todo incluido", titulo:"Todo Incluido", linea:"Para XV años y bodas, en 3 niveles: arriba foto + video, abajo solo fotografía. En vez de descuentos, cada paquete trae regalos.", tipo:"copias", aliados:true, items:[
+  {img:"nocturna", n:"Legado · Foto + Video", t:"Fotografía + video", p:"$3.190.000", inc:["Sesión previa de 40 fotos editadas en 2 locaciones (pre-15 o preboda)", "300 fotos editadas del evento", "Video cinemático 4K con dron: tráiler 1 min + resumen 8–15 min", "100 impresas 10×15 + retablo 100×80 + 2 retablos 40×60"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000], ["Todas las fotos sin editar", 350000], ["2 reels verticales del evento para redes", 500000], ["Galería privada online por 1 año"], ["Avance: 20 fotos editadas en 72 horas"]]},
+  {img:"rosa", n:"Completo · Foto + Video", t:"Fotografía + video", p:"$2.290.000", inc:["Sesión previa de 25 fotos editadas", "180 fotos editadas del evento", "Video 4K con dron: tráiler 1 min + resumen 7–15 min", "50 impresas 10×15 + retablo 100×80"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000], ["Todas las fotos sin editar", 350000], ["Reel vertical del evento para redes", 250000], ["Galería privada online por 1 año"]]},
+  {img:"xv_ventana", n:"Esencial · Foto + Video", t:"Fotografía + video", p:"$1.790.000", inc:["Sesión previa de 15 fotos editadas", "100 fotos editadas del evento", "Video 4K: tráiler 1 min + resumen 7–15 min", "20 impresas 10×15 + retablo 100×80"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000], ["Reel vertical del evento para redes", 250000]]},
+  {img:"roja", n:"Legado · Fotografía", t:"Solo fotografía", p:"$1.690.000", inc:["Sesión previa de 35 fotos editadas (1–3 horas)", "250 fotos editadas del evento", "70 impresas 10×15 + retablo 100×80 + retablo 40×60"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000], ["Todas las fotos sin editar", 350000], ["Galería privada online por 1 año"]]},
+  {img:"sombrero2", n:"Completo · Fotografía", t:"Solo fotografía", p:"$1.290.000", inc:["Sesión previa de 25 fotos editadas", "150 fotos editadas del evento", "50 impresas 10×15 + retablo 100×80"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000], ["Todas las fotos sin editar", 350000]]},
+  {img:"sombrero1", n:"Esencial · Fotografía", t:"Solo fotografía", p:"$890.000", inc:["Sesión previa de 15 fotos editadas", "60 fotos editadas del evento", "20 impresas 10×15 + retablo 100×80"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000]]}
  ]},
  {id:"sesiones", nav:"Sesiones", titulo:"Sesiones de fotos", linea:"De 1 a 3 horas, con retoque de piel, color y luz. Entrega por Google Drive, lista para redes.", tipo:"copias", items:[
-  {img:"m_ses_basic", n:"Basic · 10 fotos digitales", d:"-10%", s:"$222.000", p:"$200.000", desc:"10 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
-  {img:"ses_essential_gafas", n:"Essential · 18 fotos digitales", d:"-15%", s:"$355.000", p:"$300.000", desc:"18 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
-  {img:"m_ses_premium", n:"Premium · 30 fotos digitales", d:"-20%", s:"$600.000", p:"$480.000", desc:"30 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
-  {img:"m_ses_predron", n:"Video pre-sesión con dron", extra:true, d:"-20%", s:"$150.000", p:"$120.000", desc:"Extra para cualquier paquete de XV o boda. Llevo el dron solo para tu sesión.", inc:["3 fotos extra tomadas con dron","Tomas aéreas de video","Video pre-15 de unos 30 segundos con dron y cámara profesional","Video en 4K"]}
+  {img:"m_ses_premium", n:"Legado · 30 fotos", p:"$490.000", desc:"30 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales.", reg:[["Reel vertical de tu sesión (30–60 s)", 250000], ["Retablo 30×40 de tu foto favorita", 45000]]},
+  {img:"ses_essential_gafas", n:"Completa · 20 fotos", p:"$340.000", desc:"20 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales.", reg:[["Retablo 20×30 de tu foto favorita", 30000]]},
+  {img:"m_ses_basic", n:"Esencial · 10 fotos", p:"$200.000", desc:"10 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
+  {img:"m_ses_predron", n:"Video pre-sesión con dron", extra:true, p:"$120.000", desc:"Extra para cualquier sesión de XV o boda. Llevo el dron solo para tu sesión.", inc:["3 fotos extra tomadas con dron","Tomas aéreas de video","Video pre-15 de unos 30 segundos con dron y cámara profesional","Video en 4K"]}
  ], nota:"Hora adicional de sesión: $30.000 por cada hora después de las 3 horas."},
  {id:"eventos", nav:"Eventos", titulo:"Fotos de eventos", linea:"Eucaristía y fiesta. Siempre voy con asistente de iluminación.", tipo:"copias", items:[
-  {img:"e_memories", n:"Memories · 30 fotos", p:"$330.000", desc:"30 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
-  {img:"e_moments", n:"Moments · 50 fotos", d:"-7%", s:"$452.000", p:"$420.000", desc:"50 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
-  {img:"e_forever", n:"Forever · 100 fotos", d:"-10%", s:"$678.000", p:"$610.000", desc:"100 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
-  {img:"e_golden", n:"Golden · 150 fotos", d:"-15%", s:"$800.000", p:"$680.000", desc:"150 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
-  {img:"e_deluxe", n:"Deluxe Pro · 200 fotos", d:"-20%", s:"$1.075.000", p:"$860.000", desc:"200 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
-  {img:"e_extra", n:"Paquete extra: todo sin editar", d:"-7%", s:"$376.000", p:"$350.000", desc:"Todo el material en crudo, solo o sumado a tu paquete. Te recomiendo priorizar las editadas como resultado final. Si compras un paquete editado, este costo baja."}
+  {img:"e_deluxe", n:"Legado · 200 fotos", p:"$890.000", desc:"200 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive.", reg:[["Todas las fotos sin editar", 350000], ["Avance: 10 fotos editadas en 48 horas"]]},
+  {img:"e_forever", n:"Completo · 100 fotos", p:"$620.000", desc:"100 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive.", reg:[["Avance: 10 fotos editadas en 48 horas"]]},
+  {img:"e_moments", n:"Esencial · 50 fotos", p:"$420.000", desc:"50 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
+  {img:"e_extra", n:"Extra: todo sin editar", extra:true, p:"$350.000", desc:"Todo el material en crudo, sumado a tu paquete. En el Legado ya viene de regalo."}
  ]},
  {id:"video", nav:"Videos", titulo:"Videos", linea:"Edición envolvente, musicalización y color. Grabo con cámara profesional o iPhone según la entrega.", tipo:"copias", items:[
-  {img:"v_corto", n:"Video corto · 30 a 60 segundos", p:"$250.000", desc:"Dinámico y directo, ideal para redes, promociones rápidas o contenido flash. Edición ágil, música y color."},
-  {img:"v_estandar", n:"Video estándar · 1:30 a 3 minutos", p:"$350.000", desc:"Más desarrollo narrativo, edición más elaborada y música."},
-  {img:"v_cine", n:"Video cinemático · 3 a 5 minutos", p:"$500.000", desc:"Producción avanzada con narrativa cuidada y tomas aéreas con dron incluidas."},
-  {img:"v_ext", n:"Video extendido · 5 a 6 minutos", d:"-11%", s:"$705.000", p:"$630.000", desc:"Proyecto audiovisual completo con dron, más tiempo de grabación y postproducción. El precio final depende de duración y complejidad."},
-  {img:"v_evento", n:"Video de evento cinemático · 8 a 15 minutos", p:"$950.000", desc:"Grabación en pre-sesión o preboda y en el evento, con iluminación y micrófono. Colorización profesional, apoyo con IA, tomas con dron y tráiler para redes. Para XV con video pre-15 en dron: $1.065.000."},
-  {img:"v_musical3", n:"Video musical", p:"$950.000", desc:"Para artistas y agrupaciones.", inc:["Tráiler promocional de 1 a 2 minutos","Cámara profesional y dron, todo en 4K","Varias locaciones y planos cinematográficos","Grabación en LOG para máximo rango dinámico","Edición, corrección de color y colorización cinematográfica","Estabilización con gimbal","Archivos originales RAW y LOG si los necesitas"]}
+  {img:"v_evento", n:"Legado · Video de evento", t:"8 a 15 minutos", p:"$990.000", desc:"Grabación en pre-sesión o preboda y en el evento, con iluminación y micrófono. Colorización profesional, apoyo con IA, tomas con dron y tráiler de 1 minuto para redes.", reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000]]},
+  {img:"v_cine", n:"Completo · Video cinemático", t:"3 a 6 minutos", p:"$550.000", desc:"Producción con narrativa cuidada, tomas aéreas con dron y color cinematográfico. Para sesiones, marcas y eventos cortos."},
+  {img:"v_corto", n:"Esencial · Video corto", t:"30 a 60 segundos", p:"$250.000", desc:"Dinámico y directo, ideal para redes, promociones rápidas o contenido flash. Edición ágil, música y color."},
+  {img:"v_musical3", n:"Video musical", t:"Para artistas", p:"$950.000", desc:"Para artistas y agrupaciones.", inc:["Tráiler promocional de 1 a 2 minutos","Cámara profesional y dron, todo en 4K","Varias locaciones y planos cinematográficos","Grabación en LOG para máximo rango dinámico","Edición, corrección de color y colorización cinematográfica","Estabilización con gimbal","Archivos originales RAW y LOG si los necesitas"]}
  ]},
  {id:"dron", nav:"Dron", titulo:"Dron", linea:"4K de 60 a 100 fps, con un tiempo máximo de vuelo de 1 hora 10 minutos.", tipo:"copias", items:[
-  {img:"m_dron_709", n:"Material en crudo · color natural (Rec. 709)", d:"-15%", s:"$141.000", p:"$120.000", desc:"Cobertura aérea entregada lista para ver. Sin música ni edición, solo lo grabado."},
-  {img:"m_dron_log", n:"Material en crudo · logarítmico", d:"-15%", s:"$141.000", p:"$120.000", desc:"Perfil LOG, ideal si vas a hacer tu propia postproducción. Sin música ni edición."},
-  {img:"m_dron_color", n:"Clips colorizados", d:"-15%", s:"$211.000", p:"$180.000", desc:"Clips seleccionados con corrección y estilo de color cinematográfico. Sin montaje ni música."}
+  {img:"m_dron_color", n:"Clips colorizados", p:"$180.000", desc:"Clips seleccionados con corrección y estilo de color cinematográfico. Sin montaje ni música."},
+  {img:"m_dron_709", n:"Material en crudo", t:"Color natural o LOG", p:"$120.000", desc:"Cobertura aérea sin música ni edición, solo lo grabado: en color natural (Rec. 709), listo para ver, o en LOG si vas a hacer tu propia postproducción."}
  ]},
  {id:"grados", nav:"Grados", titulo:"Paquetes de grados", linea:"Pre-grado, ceremonia, impresiones y retablo. Precio por persona para grupos de 20 graduandos o más; separas la fecha con el 40%.", tipo:"copias", items:[
-  {img:"g26_buc", n:"Grado Digital", t:"Pre-grado y evento", p:"$70.000", por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Entrega digital lista para imprimir"], pdf:"pdf/Grados_Digital.pdf?v=10"},
-  {img:"grad_verde", n:"Grado con Impresiones", t:"Pre-grado y evento", p:"$80.000", por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","1 impresa 15×20 cm","1 foto tipo cartera 4×5 cm impresa"], pdf:"pdf/Grados_Impresiones.pdf?v=11"},
-  {img:"grad95", n:"Grado con Retablo", t:"Pre-grado y evento", p:"$105.000", por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Retablo 30×40 cm listo para colgar","1 foto tipo cartera 4×5 cm impresa"], pdf:"pdf/Grados_Retablo.pdf?v=11"},
-  {img:"grad100", n:"Grado Completo", t:"Pre-grado y evento", p:"$115.000", por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Retablo 30×40 cm","Impresiones 10×15 y 15×20 cm","1 foto tipo cartera 4×5 cm impresa"], pdf:"pdf/Grados_Completo.pdf?v=11"},
+  {img:"g26_sola", n:"Grado Plus con Estola", t:"Pre-grado y evento", p:"$170.000", por:"Por persona", inc:["Estola básica con diseño personalizado (estola doble faz: $190.000)","Viáticos incluidos","8 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 2 grupales","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Video con dron y letrero PROM 2026, con grupo completo","Grupo completo: 20 o más graduandos, todos con pago completo","Retablo 30×40 cm","Impresiones 10×15 y 20×25 cm","1 foto tipo cartera 4×5 cm impresa"]},
   {img:"g26_gafas", n:"Grado Completo Plus", t:"Pre-grado y evento", p:"$120.000", por:"Por persona", inc:["8 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 2 grupales","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Video con dron y letrero PROM 2026, con grupo completo","Grupo completo: 20 o más graduandos, todos con pago completo","Retablo 30×40 cm","Impresiones 10×15 y 20×25 cm","1 foto tipo cartera 4×5 cm impresa"], pdf:"pdf/Grados_Completo_Plus.pdf?v=2"},
-  {img:"g26_sola", n:"Grado Plus con Estola Básica", t:"Pre-grado y evento", p:"$170.000", por:"Por persona", inc:["Estola básica incluida","Diseño personalizado de la estola incluido","Viáticos incluidos","8 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 2 grupales","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Video con dron y letrero PROM 2026, con grupo completo","Grupo completo: 20 o más graduandos, todos con pago completo","Retablo 30×40 cm","Impresiones 10×15 y 20×25 cm","1 foto tipo cartera 4×5 cm impresa"]},
-  {img:"grad_plus", n:"Grado Plus con Estola Doble Faz", t:"Pre-grado y evento", p:"$190.000", por:"Por persona", inc:["Estola doble faz incluida","Diseño personalizado de la estola incluido","Viáticos incluidos","8 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 2 grupales","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Video con dron y letrero PROM 2026, con grupo completo","Grupo completo: 20 o más graduandos, todos con pago completo","Retablo 30×40 cm","Impresiones 10×15 y 20×25 cm","1 foto tipo cartera 4×5 cm impresa"]},
+  {img:"grad100", n:"Grado Completo", t:"Pre-grado y evento", p:"$115.000", por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Retablo 30×40 cm","Impresiones 10×15 y 15×20 cm","1 foto tipo cartera 4×5 cm impresa"], pdf:"pdf/Grados_Completo.pdf?v=11"},
+  {img:"grad95", n:"Grado con Retablo", t:"Pre-grado y evento", p:"$105.000", por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Retablo 30×40 cm listo para colgar","1 foto tipo cartera 4×5 cm impresa"], pdf:"pdf/Grados_Retablo.pdf?v=11"},
+  {img:"grad_verde", n:"Grado con Impresiones", t:"Pre-grado y evento", p:"$90.000", por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","1 impresa 15×20 cm","1 foto tipo cartera 4×5 cm impresa"], pdf:"pdf/Grados_Impresiones.pdf?v=11"},
+  {img:"g26_buc", n:"Grado Digital", t:"Pre-grado y evento", p:"$70.000", por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Entrega digital lista para imprimir"], pdf:"pdf/Grados_Digital.pdf?v=10"},
   {img:"grad_nino", n:"Grados Bucaramanga", t:"Solo fotografía", p:"$120.000", por:"Por persona", inc:["7 fotografías editadas en digital","Cobertura de la ceremonia","Fotos antes o después, con calma"], pdf:"pdf/Grados_Bucaramanga.pdf?v=10"}
  ], nota:"Dron y letrero PROM 2026 solo en el Grado Completo Plus y los de estola, con el grupo completo: 20 graduandos o más y todos con el paquete pago completo. Si el grupo no se completa, o en los paquetes de $115.000 o menos, van solo las gafas. El letrero es alquiler: su transporte hasta el lugar y los viáticos fuera de Málaga se cobran aparte."},
  {id:"deportivo", nav:"Deportes", titulo:"Deportes y carreras", linea:"Los corredores compran sus fotos en línea, encontrándose por reconocimiento de rostro.", tipo:"copias", items:[
-  {img:"runningh", n:"Paquete Deportivo", t:"Fotografía + video", d:"-5%", s:"$820.000", p:"$780.000", inc:["50 fotografías base del evento","Video tipo reel (1–2 min)","Dron para tomas aéreas","Transporte incluido, 2 encargados","Venta individual online con reconocimiento de rostro"], pdf:"pdf/Paquete_Deportivo_Reel_Dron_50_fotos.pdf"},
+  {img:"runningh", n:"Paquete Deportivo", t:"Fotografía + video", p:"$780.000", inc:["50 fotografías base del evento","Video tipo reel (1–2 min)","Dron para tomas aéreas","Transporte incluido, 2 encargados","Venta individual online con reconocimiento de rostro"], pdf:"pdf/Paquete_Deportivo_Reel_Dron_50_fotos.pdf"},
   {img:"running", n:"Fotografía Deportiva", t:"Solo fotografía", p:"$450.000", inc:["50 fotografías base editadas","Transporte incluido","Venta individual online con reconocimiento de rostro"], pdf:"pdf/Fotografia_Deportiva_50_fotos.pdf"},
-  {img:"runningd", n:"Video Cámara + Dron", t:"Solo video", p:"$350.000", inc:["Reel de 1–2 min con cámara y dron","Tomas aéreas y en tierra","Entrega en 4K"], pdf:"pdf/Video_Camara_y_Dron.pdf"},
-  {img:"runningn", n:"Alquiler de Dron", t:"Dron con piloto", p:"$120.000", inc:["Videos en D-Log o Rec. 709","4K de 60 a 100 fps","Tiempo máximo de vuelo: 1 hora 10 minutos"], pdf:"pdf/Alquiler_Dron.pdf"}
+  {img:"runningd", n:"Video Cámara + Dron", t:"Solo video", p:"$350.000", inc:["Reel de 1–2 min con cámara y dron","Tomas aéreas y en tierra","Entrega en 4K"], pdf:"pdf/Video_Camara_y_Dron.pdf"}
  ]},
  {id:"impresiones", nav:"Impresiones", titulo:"Impresiones y retablos", linea:"Colores vivos y acabado premium, para colgar o regalar.", tipo:"tamanos",
   grupos:[
@@ -1725,7 +1727,7 @@ const CATS = [
   {img:"i_fotos", vid:"i_fotos", n:"Virtual con fotografías", d:"-15%", s:"$200.000", p:"$170.000", desc:"Todo lo de la virtual, con tus fotos integradas en la portada y mapa interactivo."}
  ], link:{href:"https://www.instagram.com/invitando.web/", txt:"Ver ejemplos en Instagram @invitando.web"}},
  {id:"ia", nav:"IA", titulo:"Fotos y videos con IA", linea:"Fotografía y video apoyados en IA, sin perder lo natural.", tipo:"copias", items:[
-  {img:"m_ia_fotos", n:"Imágenes con IA", d:"-15%", s:"$23.500", p:"$20.000", por:"Por imagen", desc:"Fotografía tradicional mejorada con IA: más detalle y un acabado moderno. Para eventos, sesiones, retratos y contenido digital."},
+  {img:"m_ia_fotos", n:"Imágenes con IA", p:"$20.000", por:"Por imagen", desc:"Fotografía tradicional mejorada con IA: más detalle y un acabado moderno. Para eventos, sesiones, retratos y contenido digital."},
   {img:"ia_video", n:"Videos con IA", t:"Video", p:"A cotizar", desc:"Animación, música, locución automática y edición para negocios, eventos y promociones."},
   {img:"ia_chat", n:"Chatbots", t:"Atención automática", p:"A cotizar", desc:"Respuestas automáticas 24 horas para atención al cliente, ventas y reservas."}
  ]}
@@ -1754,14 +1756,15 @@ const ICONO = {
   chat:'<svg viewBox="0 0 64 64"><path d="M8 14h36a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H24l-10 9v-9H8a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z"/><path d="M14 27h24M14 34h16"/><path d="M50 26h6a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-2v7l-8-7h-8"/></svg>'
 };
 function claves(it, cat){
-  const txt = [it.n, ...(it.inc || []), it.desc || ""].join(" · ");
+  const txt = [it.n, ...(it.inc || []), ...(it.reg || []).map(r => r[0]), it.desc || ""].join(" · ");
+  const txtV = txt.replace(/Video previo con dron[^·]*/gi, "");
   const out = [];
   const fotos = (it.inc || []).reduce((a, x) => {
     const m = x.match(/^(?:Sesión previa de )?(\d+)\s+fot(?:os|ografías)/i) || x.match(/^(\d+)\s+fot/i);
     return a + (m && !/con dron|impresas|cartera/i.test(x.slice(0, 30)) ? +m[1] : 0);
   }, 0) || ((it.n.match(/(\d+)\s*fotos/i) || [])[1] | 0);
   if (fotos) out.push([ICO.fotos, `${fotos} fotos<em class="ed"> editadas</em>`]);
-  if (/video|reel|tráiler/i.test(txt) && !/^Video pre-sesión/.test(it.n)) out.push([ICO.video, "Video"]);
+  if (/video|reel|tráiler/i.test(txtV) && !/^Video pre-sesión/.test(it.n)) out.push([ICO.video, "Video"]);
   else if (/video/i.test(it.n)) out.push([ICO.video, "Video"]);
   if (/dron/i.test(txt)) out.push([ICO.dron, "Dron"]);
   if (/impres|retablo/i.test(txt)) out.push([ICO.imp, "Impresiones"]);
@@ -1771,29 +1774,34 @@ function claves(it, cat){
   if (it.por) out.push([ICO.per, it.por]);
   return out.length ? `<div class="claves">${out.map(([i, t]) => `<span>${i}${t}</span>`).join("")}</div>` : "";
 }
-const RECO = {"xv": "Completo Foto + Video", "sesiones": "Essential · 18 fotos digitales", "eventos": "Forever · 100 fotos", "video": "Video cinemático · 3 a 5 minutos", "grados": "Grado Completo", "deportivo": "Paquete Deportivo", "invitaciones": "Virtual temática", "dron": "Clips colorizados"};
+const RECO = {"xv": "Completo · Foto + Video", "sesiones": "Completa · 20 fotos", "eventos": "Completo · 100 fotos", "video": "Completo · Video cinemático", "grados": "Grado Completo Plus", "deportivo": "Paquete Deportivo", "invitaciones": "Virtual temática", "dron": "Clips colorizados"};
 function cajaPrecio(it){
   const ah = it.s ? num(it.s) - num(it.p) : 0;
   const sep = !it.por && num(it.p) >= 100000 ? `<span class="separa">Separa tu fecha con ${pesos(Math.round(num(it.p) * .4 / 1000) * 1000)}</span>` : "";
-  return `<div class="caja-precio">${precio(it)}${ah > 0 ? `<span class="ahorro">Ahorras ${pesos(ah)}</span>` : ""}${sep}</div>`;
+  const rv = (it.reg || []).reduce((a, r) => a + (r[1] || 0), 0);
+  const reg = it.reg ? `<span class="regalos">${rv ? "Regalos por " + pesos(rv) : "Con regalos"}</span>` : "";
+  return `<div class="caja-precio">${precio(it)}${ah > 0 ? `<span class="ahorro">Ahorras ${pesos(ah)}</span>` : ""}${reg}${sep}</div>`;
 }
 function lista(inc){ return inc ? `<ul>${inc.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""; }
 
 function copias(c){
   return `<div class="carrusel"><div class="copias">${c.items.map(it => `
     <article class="copia aparece${RECO[c.id] === it.n ? " reco" : ""}">
-      ${it.img ? `<div class="foto"><span class="recorte"><img src="img/m/${it.img}.webp?v=7" alt="${esc(it.n)}" loading="lazy" decoding="async" width="600" height="750">${it.vid ? `<video class="demo" muted playsinline loop preload="none" data-src="vid/${it.vid}.mp4?v=1" aria-label="Video de muestra: ${esc(it.n)}"></video><span class="demo-et">▶ demo</span>` : ""}</span>${it.d ? `<span class="marca" aria-label="descuento ${it.d}">${it.d}</span>` : ""}</div>` : `<div class="foto sinfoto" aria-hidden="true">${ICONO[it.icono] || ""}<span>A la medida</span></div>`}
+      ${it.img ? `<div class="foto"><span class="recorte"><img src="img/m/${it.img}.webp?v=7" alt="${esc(it.n)}" loading="lazy" decoding="async" width="600" height="750">${it.vid ? `<video class="demo" muted playsinline loop preload="none" data-src="vid/${it.vid}.mp4?v=1" aria-label="Video de muestra: ${esc(it.n)}"></video><span class="demo-et">▶ demo</span>` : ""}</span>${it.d ? `<span class="marca" aria-label="descuento ${it.d}">${it.d}</span>` : it.reg ? `<span class="marca regalo">+ Regalos</span>` : ""}</div>` : `<div class="foto sinfoto" aria-hidden="true">${ICONO[it.icono] || ""}<span>A la medida</span></div>`}
       ${RECO[c.id] === it.n ? `<span class="sello-reco">Recomendado</span>` : ""}<span class="etq">${esc(c.titulo)}</span>
       <h3>${esc(it.n)}</h3>${it.t ? `<div class="tipo">${esc(it.t)}</div>` : ""}
-      ${claves(it, c.id)}${cajaPrecio(it)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
+      ${claves(it, c.id)}${cajaPrecio(it)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">De regalo</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
       <div class="acciones">
         <a class="btn btn-ambar" href="${waLink(it.n, it.p)}" target="_blank" rel="noopener">${icoWA}Lo quiero</a>
-        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=17" target="_blank" rel="noopener">Ver PDF</a>` : ""}
+        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=18" target="_blank" rel="noopener">Ver PDF</a>` : ""}
       </div>
     </article>`).join("")}</div>${c.items.length > 1 ? `<button class="mas" type="button" aria-label="Ver más opciones">${FLECHA}</button>` : ""}</div>`
     + (c.nota ? `<p class="aviso">${esc(c.nota)}</p>` : "")
+    + (c.aliados ? ALIADOS : "")
     + (c.link ? `<p class="aviso"><a href="${c.link.href}" target="_blank" rel="noopener">${esc(c.link.txt)}</a></p>` : "");
 }
+/* aliados: casas de eventos con las que la tarjeta de invitación va incluida */
+const ALIADOS = `<div class="aliados"><span class="aliados-t">Aliados</span><p>¿Haces tu evento en <b>Ibiza Málaga</b> o en <b>La Casa del Evento</b>? Con mis aliados, la <b>tarjeta de invitación va incluida</b> y tienes descuento en tu paquete.</p></div>`;
 function filas(c){
   return `<div class="lista">${c.items.map(it => `
     <article class="fila">
@@ -2025,7 +2033,7 @@ if (RESENAS.length) {
     const ruta = a.getAttribute("href").split("?")[0], slugPdf = ruta.replace(/^pdf\//, "").replace(/\.pdf$/, "");
     const card = a.closest(".copia");
     tit.textContent = card ? card.querySelector("h3").textContent : "Paquete";
-    img.src = `pdf/ver/${slugPdf}.webp?v=17`;
+    img.src = `pdf/ver/${slugPdf}.webp?v=18`;
     desc.href = a.getAttribute("href");
     const btn = card && card.querySelector(".btn-ambar"); wa.href = btn ? btn.href : "https://wa.me/573133469261";
     hoja.classList.add("abierta"); document.body.style.overflow = "hidden"; abierta = true;

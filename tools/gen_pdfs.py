@@ -16,16 +16,16 @@ OUT.mkdir(exist_ok=True)
 CONDICIONES = {
     "default": ["Reservas con el 40% de adelanto (va al total); el resto se paga el día del evento.",
                 "Entrega en 1 a 2 semanas por link en la nube, disponible 7 días.",
-                "Fuera de Málaga, el transporte y los viáticos se cobran aparte."],
+                "Fuera de Málaga, el transporte y los viáticos se cobran aparte. Viaje de más de 2 horas: +$50.000 por desplazamiento."],
     "sesiones": ["Sesión de 1 a 3 horas. Cada hora adicional: $30.000.",
-                 "Reservas con el 40% de adelanto (va al total).",
+                 "Reservas con el 40% de adelanto (va al total). Fuera de Málaga, transporte y viáticos aparte; viaje de más de 2 horas: +$50.000.",
                  "Entrega en 1 a 2 semanas por Google Drive, disponible 7 días."],
-    "grados": ["Precio por persona, grupos de 20 o más. Fuera de Málaga, el transporte y los viáticos se cobran aparte.",
+    "grados": ["Precio por persona, grupos de 20 o más. Fuera de Málaga, el transporte y los viáticos se cobran aparte. Viaje de más de 2 horas: +$50.000 por desplazamiento.",
                "Dron y letrero (Plus y estola): grupo completo y todos con pago completo. El letrero es alquiler; su transporte va aparte.",
                "Impresiones con el 50%, se entregan al pagar el resto. Entrega digital en 1 a 2 semanas."],
     "deportivo": ["Los corredores compran sus fotos en línea con reconocimiento de rostro.",
                   "Reservas con el 40% de adelanto (va al total).",
-                  "Fuera de mi ciudad se suma transporte."],
+                  "Fuera de Málaga se suma transporte. Viaje de más de 2 horas: +$50.000 por desplazamiento."],
 }
 
 CSS = """
@@ -69,6 +69,9 @@ li::before{content:"";position:absolute;left:.5mm;top:.62em;width:3mm;height:.6m
 body:has(.contactos.vertical) .cuerpo{grid-template-columns:66mm 1fr}
 body:has(.contactos.vertical) .otras{margin-top:5mm}
 body:has(.contactos.vertical) .cond{margin-top:4mm}
+.regalos{margin-top:3.5mm}
+.regalos h4{font-size:9.5pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e0a03a;margin-bottom:1.5mm}
+.regalos small{opacity:.7}
 .contactos b{font-size:8.5pt;font-weight:600;color:#e9e8e1;line-height:1.2}
 .contactos span{font-size:8.5pt;color:#f0a22e;font-stretch:85%;font-weight:700}
 .cond{margin:6mm 16mm 0;border-top:.3mm solid #45463f;padding-top:5mm;display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
@@ -89,6 +92,10 @@ def page(cat, it, otras):
     por = f'<div class="por">{esc(it["por"])}</div>' if it.get("por") else ""
     desc = f'<p class="desc">{esc(it["desc"])}</p>' if it.get("desc") else ""
     inc = "".join(f"<li>{esc(x)}</li>" for x in it.get("inc") or [] if not x.startswith("Grupo completo:"))  # grados: la condición va en el pie
+    pesos = lambda v: "$" + f"{v:,.0f}".replace(",", ".")
+    reg_l = it.get("reg") or []
+    rv = sum((r[1] if len(r) > 1 else 0) for r in reg_l)
+    regalos = ("<div class=\"regalos\"><h4>De regalo" + (f" · {pesos(rv)}" if rv else "") + "</h4><ul>" + "".join(f"<li>{esc(r[0])}" + (f" <small>(valor {pesos(r[1])})</small>" if len(r) > 1 and r[1] else "") + "</li>" for r in reg_l) + "</ul></div>") if reg_l else ""
     ancha = " ancha" if it.get("ar") else ""
     otras_html = ""
     if otras:
@@ -111,7 +118,7 @@ def page(cat, it, otras):
     <div class="tipo">{esc(it.get("t") or cat["nav"])}</div>
     <h2>{esc(it["n"])}</h2>
     <div class="precio"><b>{esc(it["p"])}</b>{strike}</div>{por}
-    {desc}<ul>{inc}</ul>
+    {desc}<ul>{inc}</ul>{regalos}
   </div>
 </div>
 {otras_html}

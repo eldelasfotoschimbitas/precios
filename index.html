@@ -1680,8 +1680,8 @@ const CATS = [
   {img:"sombrero1", n:"Esencial · Fotografía", t:"Solo fotografía", p:"$890.000", inc:["Sesión previa de 15 fotos editadas", "60 fotos editadas del evento", "20 impresas 10×15 + retablo 100×80"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000]]}
  ]},
  {id:"sesiones", nav:"Sesiones", titulo:"Sesiones de fotos", linea:"De 1 a 3 horas, con retoque de piel, color y luz. Entrega por Google Drive, lista para redes.", tipo:"copias", items:[
-  {img:"m_ses_premium", n:"Legado · 30 fotos", p:"$490.000", desc:"30 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales.", reg:[["Retablo 30×40 de tu foto favorita", 45000]]},
-  {img:"ses_essential_gafas", n:"Completa · 20 fotos", p:"$340.000", desc:"20 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales.", reg:[["Retablo 20×30 de tu foto favorita", 30000]]},
+  {img:"m_ses_premium", n:"Legado · 35 fotos", p:"$490.000", desc:"35 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales. Sin el retablo: $470.000.", reg:[["Retablo 30×40 de tu foto favorita", 45000]]},
+  {img:"ses_essential_gafas", n:"Completa · 23 fotos", p:"$340.000", desc:"23 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales. Sin el retablo: $325.000.", reg:[["Retablo 20×30 de tu foto favorita", 30000]]},
   {img:"m_ses_basic", n:"Esencial · 10 fotos", p:"$200.000", desc:"10 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
   {img:"m_ses_predron", n:"Video pre-sesión con dron", extra:true, p:"$120.000", desc:"Extra para cualquier sesión de XV o boda. Llevo el dron solo para tu sesión.", inc:["3 fotos extra tomadas con dron","Tomas aéreas de video","Video pre-15 de unos 30 segundos con dron y cámara profesional","Video en 4K"]}
  ], nota:"Hora adicional de sesión: $30.000 por cada hora después de las 3 horas."},
@@ -1775,7 +1775,7 @@ function claves(it, cat){
   if (it.por) out.push([ICO.per, it.por]);
   return out.length ? `<div class="claves">${out.map(([i, t]) => `<span>${i}${t}</span>`).join("")}</div>` : "";
 }
-const RECO = {"xv": "Completo · Foto + Video", "sesiones": "Completa · 20 fotos", "eventos": "Completo · 100 fotos", "video": "Completo · Video cinemático", "grados": "Grado Completo Plus", "deportivo": "Paquete Deportivo", "invitaciones": "Virtual temática", "dron": "Clips colorizados"};
+const RECO = {"xv": "Completo · Foto + Video", "sesiones": "Completa · 23 fotos", "eventos": "Completo · 100 fotos", "video": "Completo · Video cinemático", "grados": "Grado Completo Plus", "deportivo": "Paquete Deportivo", "invitaciones": "Virtual temática", "dron": "Clips colorizados"};
 function cajaPrecio(it){
   const ah = it.s ? num(it.s) - num(it.p) : 0;
   const sep = !it.por && num(it.p) >= 100000 ? `<span class="separa">Separa tu fecha con ${pesos(Math.round(num(it.p) * .4 / 1000) * 1000)}</span>` : "";
@@ -1794,7 +1794,7 @@ function copias(c){
       ${claves(it, c.id)}${cajaPrecio(it)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">De regalo</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
       <div class="acciones">
         <a class="btn btn-ambar" href="${waLink(it.n, it.p)}" target="_blank" rel="noopener">${icoWA}Lo quiero</a>
-        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=20" target="_blank" rel="noopener">Ver PDF</a>` : ""}
+        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=21" target="_blank" rel="noopener">Ver PDF</a>` : ""}
       </div>
     </article>`).join("")}</div>${c.items.length > 1 ? `<button class="mas" type="button" aria-label="Ver más opciones">${FLECHA}</button>` : ""}</div>`
     + (c.nota ? `<p class="aviso">${esc(c.nota)}</p>` : "")
@@ -2034,7 +2034,7 @@ if (RESENAS.length) {
     const ruta = a.getAttribute("href").split("?")[0], slugPdf = ruta.replace(/^pdf\//, "").replace(/\.pdf$/, "");
     const card = a.closest(".copia");
     tit.textContent = card ? card.querySelector("h3").textContent : "Paquete";
-    img.src = `pdf/ver/${slugPdf}.webp?v=20`;
+    img.src = `pdf/ver/${slugPdf}.webp?v=21`;
     desc.href = a.getAttribute("href");
     const btn = card && card.querySelector(".btn-ambar"); wa.href = btn ? btn.href : "https://wa.me/573133469261";
     hoja.classList.add("abierta"); document.body.style.overflow = "hidden"; abierta = true;

@@ -1747,7 +1747,7 @@ const CATS = [
   {img:"m_dron_709", n:"Material en crudo", t:"Color natural o LOG", p:"$120.000", desc:"Cobertura aérea sin música ni edición, solo lo grabado: en color natural (Rec. 709), listo para ver, o en LOG si vas a hacer tu propia postproducción."}
  ]},
  {id:"grados", nav:"Grados", titulo:"Paquetes de grados", linea:"Pre-grado, ceremonia, impresiones y retablo. Precio por persona para grupos de 20 graduandos o más; separas la fecha con el 40%.", tipo:"copias", items:[
-  {img:"g26_sola", n:"Grado Plus con Estola", t:"Pre-grado y evento", p:"$170.000", por:"Por persona", inc:["Estola básica con diseño personalizado (estola doble faz: $190.000)","Viáticos incluidos","8 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 2 grupales","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Video con dron y letrero PROM 2026, con grupo completo","Grupo completo: 20 o más graduandos, todos con pago completo","Retablo 30×40 cm","Impresiones 10×15 y 20×25 cm","1 foto tipo cartera 4×5 cm impresa","Carpeta de grado para guardar tus fotos impresas"]},
+  {img:"g26_sola", n:"Grado Plus con Estola", t:"Pre-grado y evento", p:"$170.000", ene:"$195.000", callado:true, incEne:["$190.000","$215.000"], por:"Por persona", inc:["Estola básica con diseño personalizado (estola doble faz: $190.000)","Viáticos incluidos","8 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 2 grupales","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Video con dron y letrero PROM 2026, con grupo completo","Grupo completo: 20 o más graduandos, todos con pago completo","Retablo 30×40 cm","Impresiones 10×15 y 20×25 cm","1 foto tipo cartera 4×5 cm impresa","Carpeta de grado para guardar tus fotos impresas"]},
   {img:"g26_gafas", n:"Grado Completo Plus", t:"Pre-grado y evento", p:"$120.000", ene:"$145.000", callado:true, por:"Por persona", inc:["8 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 2 grupales","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Video con dron y letrero PROM 2026, con grupo completo","Grupo completo: 20 o más graduandos, todos con pago completo","Retablo 30×40 cm","Impresiones 10×15 y 20×25 cm","1 foto tipo cartera 4×5 cm impresa","Carpeta de grado para guardar tus fotos impresas"], pdf:"pdf/Grados_Completo_Plus.pdf?v=2"},
   {img:"grad100", n:"Grado Completo", t:"Pre-grado y evento", p:"$115.000", ene:"$130.000", callado:true, por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Retablo 30×40 cm","Impresiones 10×15 y 15×20 cm","1 foto tipo cartera 4×5 cm impresa","Carpeta de grado para guardar tus fotos impresas"], pdf:"pdf/Grados_Completo.pdf?v=11"},
   {img:"grad95", n:"Grado con Retablo", t:"Pre-grado y evento", p:"$105.000", ene:"$120.000", callado:true, por:"Por persona", inc:["7 fotos digitales","Pre-grado: 1 retrato, 2 a elección y 1 grupal","Evento: 1 en la entrada con familiares, 1 recibiendo el diploma con el docente y 1 a solas con el diploma","Alquiler de gafas PROM 2026 para tus fotos","Retablo 30×40 cm listo para colgar","1 foto tipo cartera 4×5 cm impresa","Carpeta de grado para guardar tus fotos impresas"], pdf:"pdf/Grados_Retablo.pdf?v=11"},
@@ -1791,7 +1791,7 @@ CATS.forEach(c => (c.items || []).forEach(it => {
   if (!it.ene) return;
   const n = t => +t.replace(/\D/g, "");
   if (EN_OFERTA) { if (it.callado) { delete it.ene; return; } it.s = it.ene; it.d = "-" + Math.round((1 - n(it.p) / n(it.ene)) * 100) + "%"; }
-  else { it.p = it.ene; it.prefijo = "2027-"; }
+  else { it.p = it.ene; it.prefijo = "2027-"; if (it.incEne) it.inc = it.inc.map(x => x.replace(it.incEne[0], () => it.incEne[1])); }
 }));
 /* sesiones y eventos muestran precios de los otros paquetes en su PDF: todos cambian de archivo */
 if (!EN_OFERTA) CATS.forEach(c => { if (["sesiones", "eventos", "grados"].includes(c.id)) c.items.forEach(it => it.prefijo = "2027-"); });
@@ -1867,7 +1867,7 @@ function copias(c){
       ${claves(it, c.id)}${cajaPrecio(it)}${impresas(it, c.id)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">Beneficios incluidos</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
       <div class="acciones">
         <a class="btn btn-ambar" href="${waLink(it.n, it.p)}" target="_blank" rel="noopener">${icoWA}Lo quiero</a>
-        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${it.prefijo || ""}${slug(it.n)}.pdf?v=30" target="_blank" rel="noopener">Ver PDF</a>` : ""}
+        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${it.prefijo || ""}${slug(it.n)}.pdf?v=31" target="_blank" rel="noopener">Ver PDF</a>` : ""}
       </div>
     </article>`).join("")}</div>${c.items.length > 1 ? `<button class="mas" type="button" aria-label="Ver más opciones">${FLECHA}</button>` : ""}</div>`
     + (c.nota ? `<p class="aviso">${esc(c.nota)}</p>` : "")
@@ -2108,7 +2108,7 @@ if (RESENAS.length) {
     const ruta = a.getAttribute("href").split("?")[0], slugPdf = ruta.replace(/^pdf\//, "").replace(/\.pdf$/, "");
     const card = a.closest(".copia");
     tit.textContent = card ? card.querySelector("h3").textContent : "Paquete";
-    img.src = `pdf/ver/${slugPdf}.webp?v=30`;
+    img.src = `pdf/ver/${slugPdf}.webp?v=31`;
     desc.href = a.getAttribute("href");
     const btn = card && card.querySelector(".btn-ambar"); wa.href = btn ? btn.href : "https://wa.me/573133469261";
     hoja.classList.add("abierta"); document.body.style.overflow = "hidden"; abierta = true;

@@ -1727,9 +1727,9 @@ const CATS = [
   {img:"e_extra", n:"Extra: todo sin editar", extra:true, p:"$350.000", desc:"Todo el material en crudo, sumado a tu paquete. En el Legado ya viene incluido."}
  ]},
  {id:"video", nav:"Videos", titulo:"Videos", linea:"Edición envolvente, musicalización y color. Grabo con cámara profesional o iPhone según la entrega.", tipo:"copias", items:[
-  {img:"v_evento", n:"Legado · Video de evento", t:"8 a 15 minutos", p:"$990.000", desc:"Grabación en pre-sesión o preboda y en el evento, con iluminación y micrófono. Colorización profesional, apoyo con IA, tomas con dron y tráiler de 1 minuto para redes.", reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000]]},
-  {img:"v_cine", n:"Completo · Video cinemático", t:"3 a 6 minutos", p:"$550.000", desc:"Producción con narrativa cuidada, tomas aéreas con dron y color cinematográfico. Para sesiones, marcas y eventos cortos."},
-  {img:"v_corto", n:"Esencial · Video corto", t:"30 a 60 segundos", p:"$250.000", desc:"Dinámico y directo, ideal para redes, promociones rápidas o contenido flash. Edición ágil, música y color."},
+  {img:"v_evento", n:"Video de tu evento", t:"8 a 15 minutos", p:"$990.000", desc:"Para XV, bodas y fiestas. Grabación en pre-sesión o preboda y en el evento, con iluminación y micrófono. Colorización profesional, apoyo con IA, tomas con dron y tráiler de 1 minuto para redes.", reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000]]},
+  {img:"v_estandar", n:"Video de sesión o marca", t:"3 a 6 minutos", p:"$550.000", desc:"Para tu pre-15, preboda, pareja o negocio. Producción con narrativa cuidada, tomas aéreas con dron y color cinematográfico. No cubre fiestas ni ceremonias."},
+  {img:"v_corto", n:"Video corto para redes", t:"30 a 60 segundos", p:"$250.000", desc:"Para promociones y reels. Dinámico y directo, con edición ágil, música y color."},
   {img:"v_musical3", n:"Video musical", t:"Para artistas", p:"$950.000", desc:"Para artistas y agrupaciones.", inc:["Tráiler promocional de 1 a 2 minutos","Cámara profesional y dron, todo en 4K","Varias locaciones y planos cinematográficos","Grabación en LOG para máximo rango dinámico","Edición, corrección de color y colorización cinematográfica","Estabilización con gimbal","Archivos originales RAW y LOG si los necesitas"]}
  ]},
  {id:"dron", nav:"Dron", titulo:"Dron", linea:"4K de 60 a 100 fps, con un tiempo máximo de vuelo de 1 hora 10 minutos.", tipo:"copias", items:[
@@ -1810,7 +1810,7 @@ function claves(it, cat){
   if (it.por) out.push([ICO.per, it.por]);
   return out.length ? `<div class="claves">${out.map(([i, t]) => `<span>${i}${t}</span>`).join("")}</div>` : "";
 }
-const RECO = {"xv": "Completo · Foto + Video", "sesiones": "Completa · 23 fotos", "eventos": "Completo · 100 fotos", "video": "Completo · Video cinemático", "grados": "Grado Completo Plus", "deportivo": "Paquete Deportivo", "invitaciones": "Virtual temática", "dron": "Clips colorizados"};
+const RECO = {"xv": "Completo · Foto + Video", "sesiones": "Completa · 20 fotos", "eventos": "Completo · 100 fotos", "video": "Video de sesión o marca", "grados": "Grado Completo Plus", "deportivo": "Paquete Deportivo", "invitaciones": "Virtual temática", "dron": "Clips colorizados"};
 function cajaPrecio(it){
   const ah = it.s ? num(it.s) - num(it.p) : 0;
   const sep = !it.por && num(it.p) >= 100000 ? `<span class="separa">Separa tu fecha con ${pesos(Math.round(num(it.p) * .4 / 1000) * 1000)}</span>` : "";
@@ -1837,7 +1837,7 @@ function copias(c){
       ${claves(it, c.id)}${cajaPrecio(it)}${impresas(it, c.id)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">Beneficios incluidos</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
       <div class="acciones">
         <a class="btn btn-ambar" href="${waLink(it.n, it.p)}" target="_blank" rel="noopener">${icoWA}Lo quiero</a>
-        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=26" target="_blank" rel="noopener">Ver PDF</a>` : ""}
+        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=27" target="_blank" rel="noopener">Ver PDF</a>` : ""}
       </div>
     </article>`).join("")}</div>${c.items.length > 1 ? `<button class="mas" type="button" aria-label="Ver más opciones">${FLECHA}</button>` : ""}</div>`
     + (c.nota ? `<p class="aviso">${esc(c.nota)}</p>` : "")
@@ -2077,7 +2077,7 @@ if (RESENAS.length) {
     const ruta = a.getAttribute("href").split("?")[0], slugPdf = ruta.replace(/^pdf\//, "").replace(/\.pdf$/, "");
     const card = a.closest(".copia");
     tit.textContent = card ? card.querySelector("h3").textContent : "Paquete";
-    img.src = `pdf/ver/${slugPdf}.webp?v=26`;
+    img.src = `pdf/ver/${slugPdf}.webp?v=27`;
     desc.href = a.getAttribute("href");
     const btn = card && card.querySelector(".btn-ambar"); wa.href = btn ? btn.href : "https://wa.me/573133469261";
     hoja.classList.add("abierta"); document.body.style.overflow = "hidden"; abierta = true;

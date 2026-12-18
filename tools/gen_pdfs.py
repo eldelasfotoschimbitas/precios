@@ -30,6 +30,13 @@ CONDICIONES = {
                   "Fuera de Málaga se suma transporte. Viaje de más de 2 horas: +$50.000 por desplazamiento."],
 }
 
+# condiciones propias de un paquete (reemplazan las de su sección)
+COND_PAQUETE = {
+    "Grados Bucaramanga": ["Precio por persona con 4 fotos; cada foto vale $12.000. El grupo debe completar mínimo $800.000.",
+                           "Reservas con el 40% de adelanto (va al total). Fuera de Málaga, el transporte y los viáticos se cobran aparte. Viaje de más de 2 horas: +$50.000 por desplazamiento.",
+                           "Entrega digital en 1 a 2 semanas."],
+}
+
 CSS = """
 @page{size:A4;margin:0}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -88,7 +95,7 @@ body:has(.contactos.vertical) .cond{margin-top:4mm}
 def esc(x): return html.escape(str(x))
 
 def page(cat, it, otras):
-    cond = CONDICIONES.get(cat["id"], CONDICIONES["default"])
+    cond = COND_PAQUETE.get(it["n"]) or CONDICIONES.get(cat["id"], CONDICIONES["default"])
     marca = f'<span class="marca">{esc(it["d"])}</span>' if it.get("d") else ""
     oferta = f'<div class="por"><b>Precio 2026:</b> separa tu fecha hasta el 31 de diciembre de 2026. Desde el 1 de enero: {esc(it["ene"])}</div>' if it.get("ene") and it.get("s") else ""
     strike = f'<s>{esc(it["s"])}</s>' if it.get("s") else ""
@@ -152,6 +159,9 @@ with sync_playwright() as pw:
             pg.pdf(path=str(out), format="A4", print_background=True, prefer_css_page_size=True)
             if out.read_bytes().count(b"/Type /Page\n") > 1:  # no cupo en una hoja: versión compacta
                 pg.add_style_tag(content=".cuerpo{padding-top:7mm}ul{margin-top:3mm;gap:1.5mm}li{font-size:9.5pt;line-height:1.3}.regalos{margin-top:2.5mm}h2{font-size:22pt;margin-bottom:2mm}.precio b{font-size:24pt}.otras{margin-top:4mm}.cond{margin-top:3mm;padding-top:3mm}.pie-pag{padding:5mm 16mm}")
+                pg.pdf(path=str(out), format="A4", print_background=True, prefer_css_page_size=True)
+            if out.read_bytes().count(b"/Type /Page\n") > 1:  # sigue sin caber: aprieta un poco más
+                pg.add_style_tag(content=".top{padding-top:8mm}.cuerpo{padding-top:5mm}ul{margin-top:2mm;gap:1mm}li{font-size:9pt;line-height:1.25}.otras{margin-top:2mm}.cond{margin-top:2mm;padding-top:2mm}.cond p{font-size:8pt;line-height:1.35}.pie-pag{padding:3mm 16mm}")
                 pg.pdf(path=str(out), format="A4", print_background=True, prefer_css_page_size=True)
             print(out.name, out.stat().st_size // 1024, "KB")
             i += 1

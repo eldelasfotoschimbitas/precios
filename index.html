@@ -1795,7 +1795,7 @@ CATS.forEach(c => (c.items || []).forEach(it => {
 /* sesiones y eventos muestran precios de los otros paquetes en su PDF: todos cambian de archivo */
 if (!EN_OFERTA) CATS.forEach(c => { if (["sesiones", "eventos"].includes(c.id)) c.items.forEach(it => it.prefijo = "2027-"); });
 function franja(c){
-  return EN_OFERTA && (c.items || []).some(it => it.ene) ? `<div class="oferta"><div class="reloj" role="timer" aria-label="Tiempo para el 31 de diciembre">${["días", "horas", "min", "seg"].map(u => `<span><b>00</b><small>${u}</small></span>`).join("")}</div><p><b>Oferta precio 2026</b>Separa tu fecha hasta el 31 de diciembre y conservas este precio, aunque tu evento sea en 2027. El 1 de enero suben los paquetes marcados.</p></div>` : "";
+  return EN_OFERTA ? `<div class="oferta"><div class="reloj" role="timer" aria-label="Tiempo para el 31 de diciembre">${["días", "horas", "min", "seg"].map(u => `<span><b>00</b><small>${u}</small></span>`).join("")}</div><p><b>Oferta precio 2026</b>${["impresiones", "invitaciones", "ia"].includes(c.id) ? "Haz tu pedido hasta el 31 de diciembre con este precio." : "Separa tu fecha hasta el 31 de diciembre y conservas este precio, aunque tu evento sea en 2027."} ${(c.items || []).some(it => it.ene) ? "El 1 de enero suben los paquetes marcados." : "En enero se actualizan los precios."}</p></div>` : "";
 }
 
 const slug = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

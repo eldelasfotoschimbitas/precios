@@ -1119,6 +1119,16 @@ main section.cat{border-top:0}
   .menu-cab{padding-top:10px}
 }
 @media (prefers-reduced-motion:reduce){.menu-ev[open],.menu-op{animation:none;opacity:1}}
+/* oferta precio 2026 */
+.oferta{display:flex;align-items:center;gap:18px;max-width:46rem;margin:0 auto 26px;padding:12px 18px;border-radius:16px;background:linear-gradient(135deg,#d4002f,#a00026);color:#fff}
+.oferta p{margin:0;font-size:.9rem;line-height:1.4;color:#fff}
+.oferta p b{display:block;font:700 1.15rem 'Poppins',system-ui,sans-serif}
+.reloj{display:flex;gap:6px;flex:none}
+.reloj span{display:grid;justify-items:center;min-width:50px;padding:6px 4px;border-radius:9px;background:#0b0709}
+.reloj b{font:700 1.3rem/1.1 'Poppins',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.reloj small{font-size:.66rem;color:#cfc8c2}
+.desde-ene{display:block;margin-top:2px;font-size:.78rem;color:#b3aea6}
+@media (max-width:640px){.oferta{flex-direction:column;gap:10px;text-align:center;margin:0 0 18px;padding:14px}.desde-ene{font-size:.68rem}}
 /* sumar impresas o retablo a un paquete */
 .sumar{margin:0 14px 10px;text-align:center;font-size:.84rem;color:#b3aea6}
 .sumar b{color:#f4f1ea;white-space:nowrap}
@@ -1714,16 +1724,16 @@ const CATS = [
   {img:"sombrero1", n:"Esencial · Fotografía", t:"Solo fotografía", p:"$890.000", inc:["Sesión previa de 15 fotos editadas", "60 fotos editadas del evento", "20 impresas 10×15 + retablo 100×80"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000]]}
  ]},
  {id:"sesiones", nav:"Sesiones", titulo:"Sesiones de fotos", linea:"De 1 a 3 horas, con retoque de piel, color y luz. Entrega por Google Drive, lista para redes.", tipo:"copias", items:[
-  {img:"m_ses_premium", n:"Legado · 35 fotos", p:"$420.000", desc:"35 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
-  {img:"ses_essential_gafas", n:"Completa · 20 fotos", p:"$300.000", desc:"20 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
+  {img:"m_ses_premium", n:"Legado · 35 fotos", p:"$420.000", ene:"$450.000", desc:"35 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
+  {img:"ses_essential_gafas", n:"Completa · 20 fotos", p:"$300.000", ene:"$320.000", desc:"20 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
   {img:"m_ses_basic", n:"Esencial · 10 fotos", p:"$200.000", desc:"10 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
   {img:"m_ses_predron", n:"Video pre-sesión con dron", extra:true, p:"$120.000", desc:"Extra para cualquier sesión de XV o boda. Llevo el dron solo para tu sesión.", inc:["3 fotos extra tomadas con dron","Tomas aéreas de video","Video pre-15 de unos 30 segundos con dron y cámara profesional","Video en 4K"]}
  ], nota:"Hora adicional de sesión: $30.000 por cada hora después de las 3 horas."},
  {id:"eventos", nav:"Eventos", titulo:"Fotos de eventos", linea:"Eucaristía y fiesta. Desde el paquete de 50 fotos voy con asistente de iluminación.", tipo:"copias", items:[
-  {img:"e_deluxe", n:"Legado · 200 fotos", p:"$890.000", desc:"200 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive.", reg:[["Todas las fotos sin editar", 350000]]},
-  {img:"e_forever", n:"Completo · 100 fotos", p:"$620.000", desc:"100 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
-  {img:"e_moments", n:"Esencial · 50 fotos", p:"$420.000", desc:"50 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
-  {img:"e_memories", n:"Básico · 30 fotos", p:"$320.000", desc:"30 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive. Voy sin asistente de iluminación."},
+  {img:"e_deluxe", n:"Legado · 200 fotos", p:"$890.000", ene:"$950.000", desc:"200 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive.", reg:[["Todas las fotos sin editar", 350000]]},
+  {img:"e_forever", n:"Completo · 100 fotos", p:"$620.000", ene:"$660.000", desc:"100 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
+  {img:"e_moments", n:"Esencial · 50 fotos", p:"$420.000", ene:"$450.000", desc:"50 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
+  {img:"e_memories", n:"Básico · 30 fotos", p:"$320.000", ene:"$340.000", desc:"30 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive. Voy sin asistente de iluminación."},
   {img:"e_extra", n:"Extra: todo sin editar", extra:true, p:"$350.000", desc:"Todo el material en crudo, sumado a tu paquete. En el Legado ya viene incluido."}
  ]},
  {id:"video", nav:"Videos", titulo:"Videos", linea:"Edición envolvente, musicalización y color. Grabo con cámara profesional o iPhone según la entrega.", tipo:"copias", items:[
@@ -1769,13 +1779,32 @@ const CATS = [
  ]}
 ];
 
+/* Oferta "precio 2026": `ene` es el precio REAL desde el 1 de enero de 2027. Hasta ese día se muestra tachado;
+   desde ese día la página cambia sola a `ene`, quita la franja y usa los PDF pdf/2027-<slug>.pdf.
+   En local se prueba con ?fecha=2027-01-01T00:00:10-05:00 */
+const FIN_OFERTA = Date.parse("2027-01-01T00:00:00-05:00");
+const DESFASE = (() => { const f = new URLSearchParams(location.search).get("fecha"); return f && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? Date.parse(f) - Date.now() : 0; })();
+const ahora = () => Date.now() + DESFASE;
+const EN_OFERTA = ahora() < FIN_OFERTA;
+CATS.forEach(c => (c.items || []).forEach(it => {
+  if (!it.ene) return;
+  const n = t => +t.replace(/\D/g, "");
+  if (EN_OFERTA) { it.s = it.ene; it.d = "-" + Math.round((1 - n(it.p) / n(it.ene)) * 100) + "%"; }
+  else { it.p = it.ene; it.prefijo = "2027-"; }
+}));
+/* sesiones y eventos muestran precios de los otros paquetes en su PDF: todos cambian de archivo */
+if (!EN_OFERTA) CATS.forEach(c => { if (["sesiones", "eventos"].includes(c.id)) c.items.forEach(it => it.prefijo = "2027-"); });
+function franja(c){
+  return EN_OFERTA && (c.items || []).some(it => it.ene) ? `<div class="oferta"><div class="reloj" role="timer" aria-label="Tiempo para el 31 de diciembre">${["días", "horas", "min", "seg"].map(u => `<span><b>00</b><small>${u}</small></span>`).join("")}</div><p><b>Oferta precio 2026</b>Separa tu fecha hasta el 31 de diciembre y conservas este precio, aunque tu evento sea en 2027. El 1 de enero suben los paquetes marcados.</p></div>` : "";
+}
+
 const slug = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const waLink = (n, p) => WA + encodeURIComponent(`Hola Edson, vi tus precios y me interesa: ${n}${p && p[0]==="$" ? " (" + p + ")" : ""}`);
 const icoWA = '<svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.4.7 4.6 1.8 6.6L3 29l6.9-2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.4 9.9 10.1 5.2 16 5.2s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2z"/></svg>';
 
 function precio(it){
-  return `<div class="precio"><b>${esc(it.p)}</b>${it.s ? `<s aria-label="antes ${esc(it.s)}">${esc(it.s)}</s>` : ""}${it.por ? `<span class="por">${esc(it.por)}</span>` : ""}</div>`;
+  return `<div class="precio"><b>${esc(it.p)}</b>${it.s ? `<s aria-label="${it.ene ? "desde enero" : "antes"} ${esc(it.s)}">${esc(it.s)}</s>` : ""}${it.por ? `<span class="por">${esc(it.por)}</span>` : ""}</div>`;
 }
 /* datos clave de un paquete, sacados de lo que incluye */
 const ICO = {
@@ -1816,7 +1845,7 @@ function cajaPrecio(it){
   const sep = !it.por && num(it.p) >= 100000 ? `<span class="separa">Separa tu fecha con ${pesos(Math.round(num(it.p) * .4 / 1000) * 1000)}</span>` : "";
   const rv = (it.reg || []).reduce((a, r) => a + (r[1] || 0), 0);
   const reg = it.reg ? `<span class="regalos">${rv ? "Beneficios por " + pesos(rv) : "Con beneficios"}</span>` : "";
-  return `<div class="caja-precio">${precio(it)}${ah > 0 ? `<span class="ahorro">Ahorras ${pesos(ah)}</span>` : ""}${reg}${sep}</div>`;
+  return `<div class="caja-precio">${precio(it)}${it.ene && EN_OFERTA ? `<span class="ahorro">Ahorras ${pesos(ah)}</span><span class="desde-ene">Desde el 1 de enero: ${esc(it.ene)}</span>` : ah > 0 ? `<span class="ahorro">Ahorras ${pesos(ah)}</span>` : ""}${reg}${sep}</div>`;
 }
 /* impresas y retablos para sumar a un paquete: salen de la categoría "impresiones" ([tamaño, precio suelto, foto, precio con paquete]) */
 const PAPEL = (() => { const [i, r] = CATS.find(c => c.id === "impresiones").grupos; return {impresas: i.items, retablo: r.items}; })();
@@ -1837,7 +1866,7 @@ function copias(c){
       ${claves(it, c.id)}${cajaPrecio(it)}${impresas(it, c.id)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">Beneficios incluidos</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
       <div class="acciones">
         <a class="btn btn-ambar" href="${waLink(it.n, it.p)}" target="_blank" rel="noopener">${icoWA}Lo quiero</a>
-        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=28" target="_blank" rel="noopener">Ver PDF</a>` : ""}
+        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${it.prefijo || ""}${slug(it.n)}.pdf?v=29" target="_blank" rel="noopener">Ver PDF</a>` : ""}
       </div>
     </article>`).join("")}</div>${c.items.length > 1 ? `<button class="mas" type="button" aria-label="Ver más opciones">${FLECHA}</button>` : ""}</div>`
     + (c.nota ? `<p class="aviso">${esc(c.nota)}</p>` : "")
@@ -1931,6 +1960,7 @@ main.innerHTML = panel() + CATS.map(c => `
   <section class="cat wrap" id="${c.id}">
     ${c.foto ? `<div class="cab-foto"><div class="cab"><h2>${esc(c.titulo)}</h2><p>${esc(c.linea)}</p></div><div class="copia-mini"><img src="img/${c.foto}.jpg" alt="" loading="lazy"></div></div>`
              : `<div class="cab"><h2 class="oro">${esc(c.titulo)}</h2>${SUBRAYA}<p>${esc(c.linea)}</p><div class="meta"><span>${cuantos(c)} opciones</span>${preciosDe(c).length ? `<span>Desde ${pesos(Math.min(...preciosDe(c)))}</span>` : ""}</div></div>`}
+    ${franja(c)}
     ${c.tipo === "copias" && c.items.length > 1 ? `<p class="desliza" aria-hidden="true">Desliza para ver ${c.items.length} opciones →</p>` : ""}
     ${c.tipo === "copias" ? copias(c) : c.tipo === "tamanos" ? tamanos(c) : filas(c)}
     ${c.tipo === "copias" && c.items.length > 1 ? `<div class="puntos" role="tablist" aria-label="Opciones de ${esc(c.nav)}">${c.items.map((it, i) => `<button type="button" aria-label="${esc(it.n)}"${i ? "" : ' class="activo"'}></button>`).join("")}</div>` : ""}
@@ -2077,7 +2107,7 @@ if (RESENAS.length) {
     const ruta = a.getAttribute("href").split("?")[0], slugPdf = ruta.replace(/^pdf\//, "").replace(/\.pdf$/, "");
     const card = a.closest(".copia");
     tit.textContent = card ? card.querySelector("h3").textContent : "Paquete";
-    img.src = `pdf/ver/${slugPdf}.webp?v=28`;
+    img.src = `pdf/ver/${slugPdf}.webp?v=29`;
     desc.href = a.getAttribute("href");
     const btn = card && card.querySelector(".btn-ambar"); wa.href = btn ? btn.href : "https://wa.me/573133469261";
     hoja.classList.add("abierta"); document.body.style.overflow = "hidden"; abierta = true;
@@ -2381,6 +2411,19 @@ fetch("ig.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(d =
     el.appendChild(o);
     setTimeout(() => o.remove(), 650);
   });
+})();
+</script>
+<script>
+/* reloj de la oferta: al llegar a cero la página se recarga y queda con los precios nuevos */
+(() => {
+  const R = [...document.querySelectorAll(".reloj")]; if (!R.length) return;
+  const poner = () => {
+    const f = Math.floor((FIN_OFERTA - ahora()) / 1000);
+    if (f <= 0) { clearInterval(t); if (!DESFASE) location.reload(); return; }
+    const v = [Math.floor(f / 86400), Math.floor(f / 3600) % 24, Math.floor(f / 60) % 60, f % 60];
+    R.forEach(r => r.querySelectorAll("b").forEach((b, i) => b.textContent = String(v[i]).padStart(2, "0")));
+  };
+  const t = setInterval(poner, 1000); poner();
 })();
 </script>
 <script>

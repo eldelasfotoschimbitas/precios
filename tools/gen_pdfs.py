@@ -10,6 +10,8 @@ from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8141"
 SOLO = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
+PREFIJO = sys.argv[3] if len(sys.argv) > 3 else ""          # "2027-" = precios desde el 1 de enero
+FECHA = "?fecha=2027-01-02T00:00:00-05:00" if PREFIJO else ""
 OUT = pathlib.Path(__file__).resolve().parent.parent / "pdf"
 OUT.mkdir(exist_ok=True)
 
@@ -88,6 +90,7 @@ def esc(x): return html.escape(str(x))
 def page(cat, it, otras):
     cond = CONDICIONES.get(cat["id"], CONDICIONES["default"])
     marca = f'<span class="marca">{esc(it["d"])}</span>' if it.get("d") else ""
+    oferta = f'<div class="por"><b>Precio 2026:</b> separa tu fecha hasta el 31 de diciembre de 2026. Desde el 1 de enero: {esc(it["ene"])}</div>' if it.get("ene") and it.get("s") else ""
     strike = f'<s>{esc(it["s"])}</s>' if it.get("s") else ""
     por = f'<div class="por">{esc(it["por"])}</div>' if it.get("por") else ""
     desc = f'<p class="desc">{esc(it["desc"])}</p>' if it.get("desc") else ""
@@ -117,7 +120,7 @@ def page(cat, it, otras):
   <div>
     <div class="tipo">{esc(it.get("t") or cat["nav"])}</div>
     <h2>{esc(it["n"])}</h2>
-    <div class="precio"><b>{esc(it["p"])}</b>{strike}</div>{por}
+    <div class="precio"><b>{esc(it["p"])}</b>{strike}</div>{por}{oferta}
     {desc}<ul>{inc}</ul>{regalos}
   </div>
 </div>
@@ -132,7 +135,7 @@ def page(cat, it, otras):
 with sync_playwright() as pw:
     br = pw.chromium.launch()
     pg = br.new_page()
-    pg.goto(BASE + "/", wait_until="networkidle")
+    pg.goto(BASE + "/" + FECHA, wait_until="networkidle")
     cats = pg.evaluate("CATS")
     slugs = pg.evaluate("CATS.filter(c => c.tipo === 'copias').flatMap(c => c.items.map(it => slug(it.n)))")
     i = 0
@@ -145,7 +148,7 @@ with sync_playwright() as pw:
             resto = [o for o in c["items"] if o is not it and o["n"] != it["n"] and o.get("img")][:4]
             pg.set_content(page(c, it, resto), wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
-            out = OUT / f"{slugs[i]}.pdf"
+            out = OUT / f"{PREFIJO}{slugs[i]}.pdf"
             pg.pdf(path=str(out), format="A4", print_background=True, prefer_css_page_size=True)
             if out.read_bytes().count(b"/Type /Page\n") > 1:  # no cupo en una hoja: versión compacta
                 pg.add_style_tag(content=".cuerpo{padding-top:7mm}ul{margin-top:3mm;gap:1.5mm}li{font-size:9.5pt;line-height:1.3}.regalos{margin-top:2.5mm}h2{font-size:22pt;margin-bottom:2mm}.precio b{font-size:24pt}.otras{margin-top:4mm}.cond{margin-top:3mm;padding-top:3mm}.pie-pag{padding:5mm 16mm}")
@@ -160,7 +163,7 @@ try:
     from PIL import Image
     (OUT / "ver").mkdir(exist_ok=True)
     for f in sorted(OUT.glob("*.pdf")):
-        if SOLO and f.stem not in SOLO:
+        if SOLO and (not f.stem.startswith(PREFIJO) or f.stem[len(PREFIJO):] not in SOLO):
             continue
         pix = fitz.open(f)[0].get_pixmap(dpi=170)
         Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB").save(OUT / "ver" / (f.stem + ".webp"), "WEBP", quality=82, method=6)

@@ -1115,6 +1115,35 @@ main section.cat{border-top:0}
   .menu-cab{padding-top:10px}
 }
 @media (prefers-reduced-motion:reduce){.menu-ev[open],.menu-op{animation:none;opacity:1}}
+/* sumar impresas o retablo a un paquete */
+.sumar{margin:0 14px 10px;text-align:center;font-size:.84rem;color:#b3aea6}
+.sumar b{color:#f4f1ea;white-space:nowrap}
+.sumar div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.sumar button{flex:1 1 auto;min-height:40px;padding:6px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;font:600 .8rem 'Poppins',system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.sumar button small{display:block;font-weight:400;font-size:.9em;color:#c9c3bb}.sumar div+p{margin-top:6px}.sumar button:hover{border-color:#f34c5f}
+@media (max-width:640px){.sumar{margin:0 8px 8px;font-size:.76rem}.sumar div{flex-wrap:nowrap;gap:4px}.sumar button{flex:1 1 0;min-width:0;padding:6px 2px;font-size:.7rem}}
+.papel fieldset{border:0;margin:0;padding:0 18px;min-width:0}
+.papel legend{padding:18px 0 0;font:700 1rem 'Poppins',system-ui,sans-serif}
+.papel .paso{margin:8px 0 6px;font-size:.82rem;color:#b3aea6}
+.papel .ops:has(label:nth-child(4):last-child){grid-template-columns:1fr 1fr!important}
+.papel .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px}
+.papel .ops label{position:relative;display:grid;place-content:center;text-align:center;min-height:52px;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:13px;font-weight:600;font-size:.88rem;cursor:pointer}
+.papel .ops small{color:#b3aea6;font-weight:400}
+.papel .ops small b{color:#fff}
+.papel .cuenta-papel .aho{color:#f3c26b}
+.papel .ops input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.papel .ops label:has(:checked){border-color:#f34c5f;background:rgba(197,3,55,.28)}
+.papel .ops label:has(:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.papel .cant{display:flex;align-items:center;gap:8px}
+.papel .cant button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font-size:1.4rem;cursor:pointer}
+.papel .cant input{width:74px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#17100f;color:#fff;text-align:center;font:700 1.1rem 'Poppins',system-ui,sans-serif}
+.papel .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 18px 0;padding:4px;border-radius:999px;background:rgba(255,255,255,.07)}
+.papel .tabs button{min-height:42px;border:0;border-radius:999px;background:none;color:#c9c3bb;font:600 .9rem 'Poppins',system-ui,sans-serif;cursor:pointer}
+.papel .tabs [aria-pressed=true]{background:#f4f1ea;color:#14090d}
+.papel .cuenta-papel{position:sticky;bottom:0;margin-top:16px;padding:12px 18px 18px;background:#17100f;border-top:1px solid rgba(255,255,255,.12)}
+.papel .cuenta-papel p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;font-size:.88rem;color:#c9c3bb}
+.papel .cuenta-papel .tot{margin:6px 0 10px;color:#fff;font:700 1.25rem 'Poppins',system-ui,sans-serif}
+.papel .cuenta-papel .btn{width:100%;justify-content:center}
 
 /* ===== paquetes con animaciones fluidas, como las categorías =====
    antes en PC iban pegadas al scroll (asienta) y si dejabas de bajar se quedaban a medio camino, chuecas y opacas;
@@ -1680,15 +1709,16 @@ const CATS = [
   {img:"sombrero1", n:"Esencial · Fotografía", t:"Solo fotografía", p:"$890.000", inc:["Sesión previa de 15 fotos editadas", "60 fotos editadas del evento", "20 impresas 10×15 + retablo 100×80"], reg:[["Video previo con dron (~30 s) + 3 fotos con dron", 120000]]}
  ]},
  {id:"sesiones", nav:"Sesiones", titulo:"Sesiones de fotos", linea:"De 1 a 3 horas, con retoque de piel, color y luz. Entrega por Google Drive, lista para redes.", tipo:"copias", items:[
-  {img:"m_ses_premium", n:"Legado · 35 fotos", p:"$490.000", desc:"35 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales. Sin el retablo: $470.000.", reg:[["Retablo 30×40 de tu foto favorita", 45000]]},
-  {img:"ses_essential_gafas", n:"Completa · 23 fotos", p:"$340.000", desc:"23 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales. Sin el retablo: $325.000.", reg:[["Retablo 20×30 de tu foto favorita", 30000]]},
+  {img:"m_ses_premium", n:"Legado · 35 fotos", p:"$470.000", desc:"35 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
+  {img:"ses_essential_gafas", n:"Completa · 20 fotos", p:"$300.000", desc:"20 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
   {img:"m_ses_basic", n:"Esencial · 10 fotos", p:"$200.000", desc:"10 fotos editadas (color, retoque de piel y luminosidad), optimizadas para redes sociales."},
   {img:"m_ses_predron", n:"Video pre-sesión con dron", extra:true, p:"$120.000", desc:"Extra para cualquier sesión de XV o boda. Llevo el dron solo para tu sesión.", inc:["3 fotos extra tomadas con dron","Tomas aéreas de video","Video pre-15 de unos 30 segundos con dron y cámara profesional","Video en 4K"]}
  ], nota:"Hora adicional de sesión: $30.000 por cada hora después de las 3 horas."},
- {id:"eventos", nav:"Eventos", titulo:"Fotos de eventos", linea:"Eucaristía y fiesta. Siempre voy con asistente de iluminación.", tipo:"copias", items:[
+ {id:"eventos", nav:"Eventos", titulo:"Fotos de eventos", linea:"Eucaristía y fiesta. Desde el paquete de 50 fotos voy con asistente de iluminación.", tipo:"copias", items:[
   {img:"e_deluxe", n:"Legado · 200 fotos", p:"$890.000", desc:"200 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive.", reg:[["Todas las fotos sin editar", 350000], ["Avance: 10 fotos editadas en 48 horas"]]},
   {img:"e_forever", n:"Completo · 100 fotos", p:"$620.000", desc:"100 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive.", reg:[["Avance: 10 fotos editadas en 48 horas"]]},
   {img:"e_moments", n:"Esencial · 50 fotos", p:"$420.000", desc:"50 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
+  {img:"e_memories", n:"Básico · 30 fotos", p:"$320.000", desc:"30 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive. Hasta 2 horas, en un solo momento: eucaristía o fiesta. Voy sin asistente de iluminación."},
   {img:"e_extra", n:"Extra: todo sin editar", extra:true, p:"$350.000", desc:"Todo el material en crudo, sumado a tu paquete. En el Legado ya viene de regalo."}
  ]},
  {id:"video", nav:"Videos", titulo:"Videos", linea:"Edición envolvente, musicalización y color. Grabo con cámara profesional o iPhone según la entrega.", tipo:"copias", items:[
@@ -1717,8 +1747,8 @@ const CATS = [
  ]},
  {id:"impresiones", nav:"Impresiones", titulo:"Impresiones y retablos", linea:"Colores vivos y acabado premium, para colgar o regalar.", tipo:"tamanos",
   grupos:[
-   {sub:"Impresiones", items:[["10×15 cm","$2.500","m_imp_10x15"],["13×18 cm","$5.000","m_imp_13x18"],["15×20 cm","$5.500","m_imp_15x20"],["20×25 cm","$10.000","m_imp_20x25"],["20×30 cm","$10.000","m_imp_20x30"]]},
-   {sub:"Retablos", items:[["20×30 cm","$30.000","m_ret_20x30"],["30×40 cm","$45.000","m_ret_30x40"],["40×60 cm","$75.000","m_ret_40x60"],["80×100 cm","$120.000","m_ret_80x100"]]}
+   {sub:"Impresiones", items:[["10×15 cm","$3.000","m_imp_10x15","$2.500"],["13×18 cm","$5.500","m_imp_13x18","$5.000"],["15×20 cm","$6.000","m_imp_15x20","$5.500"],["20×25 cm","$10.500","m_imp_20x25","$10.000"],["20×30 cm","$10.500","m_imp_20x30","$10.000"]]},
+   {sub:"Retablos", items:[["20×30 cm","$30.000","m_ret_20x30","$25.500"],["30×40 cm","$45.000","m_ret_30x40","$38.000"],["40×60 cm","$75.000","m_ret_40x60","$63.500"],["80×100 cm","$120.000","m_ret_80x100","$102.000"]]}
   ]},
  {id:"invitaciones", nav:"Invitaciones", titulo:"Invitaciones digitales", linea:"Hechas a tu medida para compartir por WhatsApp y redes. Mira ejemplos en @invitando.web.", tipo:"copias", items:[
   {img:"m_inv_digital", vid:"i_digital", n:"Digital sencilla", d:"-15%", s:"$70.000", p:"$60.000", desc:"Nombres, fecha, hora y lugar con una pequeña animación tipo video o GIF. Para eventos íntimos o si buscas algo práctico y económico."},
@@ -1783,6 +1813,14 @@ function cajaPrecio(it){
   const reg = it.reg ? `<span class="regalos">${rv ? "Regalos por " + pesos(rv) : "Con regalos"}</span>` : "";
   return `<div class="caja-precio">${precio(it)}${ah > 0 ? `<span class="ahorro">Ahorras ${pesos(ah)}</span>` : ""}${reg}${sep}</div>`;
 }
+/* impresas y retablos para sumar a un paquete: salen de la categoría "impresiones" ([tamaño, precio suelto, foto, precio con paquete]) */
+const PAPEL = (() => { const [i, r] = CATS.find(c => c.id === "impresiones").grupos; return {impresas: i.items, retablo: r.items}; })();
+const nFotos = it => +((it.n.match(/(\d+)\s*fotos/) || [])[1] || 0);
+function impresas(it, cat){
+  if (!["sesiones", "eventos"].includes(cat) || it.extra) return "";
+  const n = Math.min(30, nFotos(it));
+  return `<div class="sumar"><p><b>Incluye solo fotos digitales</b></p><div><button type="button" data-sumar="impresas" data-n="${esc(it.n)}" data-cat="${cat}" aria-haspopup="dialog">¿Las quieres impresas?<small>Opcional, se paga aparte</small></button></div><p>Ej.: con ${n} impresas 10×15 queda en <b>${pesos(num(it.p) + n * num(PAPEL.impresas[0][3]))}</b></p></div>`;
+}
 function lista(inc){ return inc ? `<ul>${inc.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""; }
 
 function copias(c){
@@ -1791,10 +1829,10 @@ function copias(c){
       ${it.img ? `<div class="foto"><span class="recorte"><img src="img/m/${it.img}.webp?v=7" alt="${esc(it.n)}" loading="lazy" decoding="async" width="600" height="750">${it.vid ? `<video class="demo" muted playsinline loop preload="none" data-src="vid/${it.vid}.mp4?v=1" aria-label="Video de muestra: ${esc(it.n)}"></video><span class="demo-et">▶ demo</span>` : ""}</span>${it.d ? `<span class="marca" aria-label="descuento ${it.d}">${it.d}</span>` : it.reg ? `<span class="marca regalo">+ Regalos</span>` : ""}</div>` : `<div class="foto sinfoto" aria-hidden="true">${ICONO[it.icono] || ""}<span>A la medida</span></div>`}
       ${RECO[c.id] === it.n ? `<span class="sello-reco">Recomendado</span>` : ""}<span class="etq">${esc(c.titulo)}</span>
       <h3>${esc(it.n)}</h3>${it.t ? `<div class="tipo">${esc(it.t)}</div>` : ""}
-      ${claves(it, c.id)}${cajaPrecio(it)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">De regalo</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
+      ${claves(it, c.id)}${cajaPrecio(it)}${impresas(it, c.id)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">De regalo</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
       <div class="acciones">
         <a class="btn btn-ambar" href="${waLink(it.n, it.p)}" target="_blank" rel="noopener">${icoWA}Lo quiero</a>
-        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=22" target="_blank" rel="noopener">Ver PDF</a>` : ""}
+        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=23" target="_blank" rel="noopener">Ver PDF</a>` : ""}
       </div>
     </article>`).join("")}</div>${c.items.length > 1 ? `<button class="mas" type="button" aria-label="Ver más opciones">${FLECHA}</button>` : ""}</div>`
     + (c.nota ? `<p class="aviso">${esc(c.nota)}</p>` : "")
@@ -1819,14 +1857,14 @@ function tamanos(c){
   return c.grupos.map(g => `<h3 class="sub">${g.sub}</h3><div class="tamanos">${g.items.map(([m,p,img]) =>
     `<div class="tam aparece"><img src="img/m/${img}.webp?v=7" decoding="async" alt="${g.sub} ${m}" loading="lazy"><span class="medida">${m}</span><b>${p}</b><a class="pedir" href="${waLink(g.sub.replace(/ones$/,"ón").replace(/s$/,"") + " " + m, p)}" target="_blank" rel="noopener">Pedir</a></div>`
   ).join("")}</div>`).join("")
-  + `<p class="aviso">Se manda a imprimir con el 50% y se entrega al pagar el resto. <a href="${waLink("Impresiones / retablos","")}" target="_blank" rel="noopener">Pedir impresiones por WhatsApp</a></p>`;
+  + `<p class="aviso">Si las pides con un paquete de evento o sesión, cada impresión te sale $500 menos y los retablos con 15% de descuento.</p><p class="aviso">Se manda a imprimir con el 50% y se entrega al pagar el resto. <a href="${waLink("Impresiones / retablos","")}" target="_blank" rel="noopener">Pedir impresiones por WhatsApp</a></p>`;
 }
 
 /* panel de entrada: una tarjeta por categoría, con el texto corto que estaba en Canva */
 const PANEL = {
   xv:{t:"Todo Incluido", txt:"XV años, bodas y eventos grandes: foto, video, dron e impresiones en un solo paquete.", sello:"Lo más completo"},
   sesiones:{t:"Sesiones de fotos", txt:"Sesiones con edición cuidada y resultados de alta calidad."},
-  eventos:{t:"Fotos de eventos", txt:"Eucaristía y fiesta, con asistente de iluminación."},
+  eventos:{t:"Fotos de eventos", txt:"Eucaristía y fiesta, desde 30 fotos editadas."},
   video:{t:"Videos", txt:"Videos creativos que cuentan historias y destacan tu evento o marca."},
   dron:{t:"Dron", txt:"Tomas aéreas en alta resolución, con perspectiva única."},
   grados:{t:"Grados", txt:"Pre-grado, ceremonia, impresiones y retablo. Precio por persona."},
@@ -2034,7 +2072,7 @@ if (RESENAS.length) {
     const ruta = a.getAttribute("href").split("?")[0], slugPdf = ruta.replace(/^pdf\//, "").replace(/\.pdf$/, "");
     const card = a.closest(".copia");
     tit.textContent = card ? card.querySelector("h3").textContent : "Paquete";
-    img.src = `pdf/ver/${slugPdf}.webp?v=22`;
+    img.src = `pdf/ver/${slugPdf}.webp?v=23`;
     desc.href = a.getAttribute("href");
     const btn = card && card.querySelector(".btn-ambar"); wa.href = btn ? btn.href : "https://wa.me/573133469261";
     hoja.classList.add("abierta"); document.body.style.overflow = "hidden"; abierta = true;
@@ -2090,7 +2128,7 @@ function igualar(){
   const grupos = [];
   if (innerWidth > 640) grupos.push([...document.querySelectorAll(".copia")]);
   else document.querySelectorAll(".copias").forEach(g => { const c = [...g.children]; for (let i = 0; i < c.length; i += 2) grupos.push(c.slice(i, i + 2)); });
-  igual(grupos.flatMap(cards => ["h3", ".claves", ".caja-precio"].map(s => cards.map(c => c.querySelector(s)))));
+  igual(grupos.flatMap(cards => ["h3", ".claves", ".caja-precio", ".sumar"].map(s => cards.map(c => c.querySelector(s)))));
   igual(grupos);
 }
 function ajustar(){ medirDetalles(); igualar(); }
@@ -2338,6 +2376,58 @@ fetch("ig.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(d =
     el.appendChild(o);
     setTimeout(() => o.remove(), 650);
   });
+})();
+</script>
+<script>
+/* ventana para sumar impresas o retablo: tamaño, cantidad, total y WhatsApp */
+(() => {
+  const dlg = document.createElement("dialog");
+  dlg.className = "menu-ev papel"; dlg.setAttribute("aria-labelledby", "papelTit");
+  document.body.appendChild(dlg);
+  let it, tipo, est;
+  const item = t => PAPEL[t][est[t].i];
+  const sub = t => est[t].c * num(item(t)[3]);
+  const ahorro = () => ["impresas", "retablo"].reduce((a, t) => a + est[t].c * (num(item(t)[1]) - num(item(t)[3])), 0);
+  const nombre = t => `${est[t].c} ${t === "impresas" ? (est[t].c === 1 ? "impresa" : "impresas") : (est[t].c === 1 ? "retablo" : "retablos")} ${item(t)[0]}`;
+  const cuenta = () => {
+    const suma = ["impresas", "retablo"].filter(t => est[t].c), total = num(it.p) + suma.reduce((a, t) => a + sub(t), 0);
+    const msg = `Hola Edson, vi tus precios y me interesa:\n• ${it.n} (${it.p})${suma.map(t => `\n• ${nombre(t)} (${pesos(sub(t))})`).join("")}\nTotal: ${pesos(total)}`;
+    dlg.querySelector(".cuenta-papel").innerHTML = `<p><span>${esc(it.n)}</span><span>${esc(it.p)}</span></p>${suma.map(t => `<p><span>${nombre(t)}</span><span>+ ${pesos(sub(t))}</span></p>`).join("")}
+      ${ahorro() ? `<p class="aho"><span>Ahorras por llevarlo con tu paquete</span><span>${pesos(ahorro())}</span></p>` : ""}<p class="tot" aria-live="polite"><span>Total</span><span>${pesos(total)}</span></p><a class="btn btn-ambar" href="${WA + encodeURIComponent(msg)}" target="_blank" rel="noopener">${icoWA}Lo quiero así</a>`;
+  };
+  const pintar = () => {
+    const e = est[tipo], imp = tipo === "impresas";
+    dlg.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === tipo));
+    dlg.querySelector("fieldset").innerHTML = `<legend>${imp ? "¿De qué tamaño las quieres?" : "¿De qué tamaño lo quieres?"}</legend><p class="paso">Precio por unidad. ${imp ? "Con tu paquete ahorras $500 en cada una." : "Con tu paquete tienes 15% de descuento."}</p>
+      <div class="ops">${PAPEL[tipo].map(([m, p, , q], i) => `<label><input type="radio" name="tam" value="${i}"${i === e.i ? " checked" : ""}>${m}<small><s aria-label="suelto ${p}">${p}</s> <b>${q}</b></small></label>`).join("")}</div>
+      <p class="paso"><label for="papelCant">¿Cuántas unidades?</label></p>
+      <div class="cant"><button type="button" data-d="-1" aria-label="Quitar">−</button><input id="papelCant" type="number" inputmode="numeric" min="0" max="500" value="${e.c}"><button type="button" data-d="1" aria-label="Agregar">+</button></div>`;
+    cuenta();
+  };
+  const poner = (v, escribir) => {
+    const n = Math.max(0, Math.min(500, Math.floor(+v) || 0)); est[tipo].c = n;
+    if (escribir) dlg.querySelector("#papelCant").value = n;
+    cuenta();
+  };
+  const cerrar = () => { if (history.state && history.state.papel) history.back(); else dlg.close(); };
+  addEventListener("popstate", () => { if (dlg.open) dlg.close(); });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-sumar]"); if (!b) return;
+    it = CATS.find(c => c.id === b.dataset.cat).items.find(x => x.n === b.dataset.n); tipo = b.dataset.sumar;
+    est = {impresas: {i: 0, c: 0}, retablo: {i: 0, c: 0}};
+    est[tipo].c = tipo === "impresas" ? Math.min(30, nFotos(it)) : 1;
+    dlg.innerHTML = `<div class="menu-cab"><div><h3 id="papelTit">Agrega impresas o retablo</h3><p>Opcional: se suma al precio de ${esc(it.n)}</p></div><button type="button" class="menu-x" aria-label="Cerrar">×</button></div>
+      <div class="tabs"><button type="button" data-t="impresas">Impresas</button><button type="button" data-t="retablo">Retablo</button></div><fieldset></fieldset><div class="cuenta-papel"></div>`;
+    pintar(); dlg.showModal(); history.pushState({papel: 1}, "");
+  });
+  dlg.addEventListener("click", e => {
+    if (e.target === dlg || e.target.closest(".menu-x")) return cerrar();
+    const t = e.target.closest("[data-t]"), d = e.target.closest("[data-d]");
+    if (t) { tipo = t.dataset.t; pintar(); }
+    if (d) poner(est[tipo].c + +d.dataset.d, true);
+  });
+  dlg.addEventListener("input", e => { if (e.target.name === "tam") { est[tipo].i = +e.target.value; cuenta(); } else if (e.target.id === "papelCant") poner(e.target.value); });
+  dlg.addEventListener("cancel", e => { e.preventDefault(); cerrar(); });
 })();
 </script>
 <script id="portadaRota">

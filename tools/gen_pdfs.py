@@ -95,7 +95,7 @@ def page(cat, it, otras):
     pesos = lambda v: "$" + f"{v:,.0f}".replace(",", ".")
     reg_l = it.get("reg") or []
     rv = sum((r[1] if len(r) > 1 else 0) for r in reg_l)
-    regalos = ("<div class=\"regalos\"><h4>De regalo" + (f" · {pesos(rv)}" if rv else "") + "</h4><ul>" + "".join(f"<li>{esc(r[0])}" + (f" <small>(valor {pesos(r[1])})</small>" if len(r) > 1 and r[1] else "") + "</li>" for r in reg_l) + "</ul></div>") if reg_l else ""
+    regalos = ("<div class=\"regalos\"><h4>Beneficios incluidos" + (f" · {pesos(rv)}" if rv else "") + "</h4><ul>" + "".join(f"<li>{esc(r[0])}" + (f" <small>(valor {pesos(r[1])})</small>" if len(r) > 1 and r[1] else "") + "</li>" for r in reg_l) + "</ul></div>") if reg_l else ""
     ancha = " ancha" if it.get("ar") else ""
     otras_html = ""
     if otras:
@@ -147,6 +147,9 @@ with sync_playwright() as pw:
             pg.evaluate("document.fonts.ready")
             out = OUT / f"{slugs[i]}.pdf"
             pg.pdf(path=str(out), format="A4", print_background=True, prefer_css_page_size=True)
+            if out.read_bytes().count(b"/Type /Page\n") > 1:  # no cupo en una hoja: versión compacta
+                pg.add_style_tag(content=".cuerpo{padding-top:7mm}ul{margin-top:3mm;gap:1.5mm}li{font-size:9.5pt;line-height:1.3}.regalos{margin-top:2.5mm}h2{font-size:22pt;margin-bottom:2mm}.precio b{font-size:24pt}.otras{margin-top:4mm}.cond{margin-top:3mm;padding-top:3mm}.pie-pag{padding:5mm 16mm}")
+                pg.pdf(path=str(out), format="A4", print_background=True, prefer_css_page_size=True)
             print(out.name, out.stat().st_size // 1024, "KB")
             i += 1
     br.close()

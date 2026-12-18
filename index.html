@@ -1718,7 +1718,7 @@ const CATS = [
   {img:"e_deluxe", n:"Legado · 200 fotos", p:"$890.000", desc:"200 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive.", reg:[["Todas las fotos sin editar", 350000], ["Avance: 10 fotos editadas en 48 horas"]]},
   {img:"e_forever", n:"Completo · 100 fotos", p:"$620.000", desc:"100 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive.", reg:[["Avance: 10 fotos editadas en 48 horas"]]},
   {img:"e_moments", n:"Esencial · 50 fotos", p:"$420.000", desc:"50 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive."},
-  {img:"e_memories", n:"Básico · 30 fotos", p:"$320.000", desc:"30 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive. Hasta 2 horas, en un solo momento: eucaristía o fiesta. Voy sin asistente de iluminación."},
+  {img:"e_memories", n:"Básico · 30 fotos", p:"$320.000", desc:"30 fotos digitales del evento, editadas en color y luz, entregadas por Google Drive. Voy sin asistente de iluminación."},
   {img:"e_extra", n:"Extra: todo sin editar", extra:true, p:"$350.000", desc:"Todo el material en crudo, sumado a tu paquete. En el Legado ya viene de regalo."}
  ]},
  {id:"video", nav:"Videos", titulo:"Videos", linea:"Edición envolvente, musicalización y color. Grabo con cámara profesional o iPhone según la entrega.", tipo:"copias", items:[
@@ -1832,7 +1832,7 @@ function copias(c){
       ${claves(it, c.id)}${cajaPrecio(it)}${impresas(it, c.id)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">De regalo</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
       <div class="acciones">
         <a class="btn btn-ambar" href="${waLink(it.n, it.p)}" target="_blank" rel="noopener">${icoWA}Lo quiero</a>
-        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=23" target="_blank" rel="noopener">Ver PDF</a>` : ""}
+        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=24" target="_blank" rel="noopener">Ver PDF</a>` : ""}
       </div>
     </article>`).join("")}</div>${c.items.length > 1 ? `<button class="mas" type="button" aria-label="Ver más opciones">${FLECHA}</button>` : ""}</div>`
     + (c.nota ? `<p class="aviso">${esc(c.nota)}</p>` : "")
@@ -2072,7 +2072,7 @@ if (RESENAS.length) {
     const ruta = a.getAttribute("href").split("?")[0], slugPdf = ruta.replace(/^pdf\//, "").replace(/\.pdf$/, "");
     const card = a.closest(".copia");
     tit.textContent = card ? card.querySelector("h3").textContent : "Paquete";
-    img.src = `pdf/ver/${slugPdf}.webp?v=23`;
+    img.src = `pdf/ver/${slugPdf}.webp?v=24`;
     desc.href = a.getAttribute("href");
     const btn = card && card.querySelector(".btn-ambar"); wa.href = btn ? btn.href : "https://wa.me/573133469261";
     hoja.classList.add("abierta"); document.body.style.overflow = "hidden"; abierta = true;

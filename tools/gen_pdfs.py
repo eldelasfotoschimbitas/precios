@@ -11,7 +11,9 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8141"
 SOLO = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
 PREFIJO = sys.argv[3] if len(sys.argv) > 3 else ""          # "2027-" = precios desde el 1 de enero
-FECHA = "?fecha=2027-01-02T00:00:00-05:00" if PREFIJO else ""
+SEP = PREFIJO == "2027-sep-"                                  # grados desde el 1 de septiembre de 2027
+FECHA = f"?fecha=2027-{'09' if SEP else '01'}-02T00:00:00-05:00" if PREFIJO else ""
+ANIO = "2027" if PREFIJO else "2026"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "pdf"
 OUT.mkdir(exist_ok=True)
 
@@ -36,6 +38,9 @@ COND_PAQUETE = {
                            "Reservas con el 40% de adelanto (va al total). Fuera de Málaga, el transporte y los viáticos se cobran aparte. Viaje de más de 2 horas: +$50.000 por desplazamiento.",
                            "Entrega digital en 1 a 2 semanas."],
 }
+
+if SEP:
+    COND_PAQUETE["Grados Bucaramanga"][0] = "Precio por persona con 4 fotos; cada foto vale $13.000. El grupo debe completar mínimo $900.000."
 
 CSS = """
 @page{size:A4;margin:0}
@@ -120,7 +125,7 @@ def page(cat, it, otras):
   <h1>Edson Penagos</h1>
   <div class="firma">El de las Fotos Chimbitas · fotógrafo y videógrafo</div>
   <div class="sec">{esc(cat["titulo"])}</div>
-  <div class="tira"><span>CHIMBITAS 400 ▸ {esc(it["n"].upper())} ▸ MÁLAGA · SANTANDER ▸ 2026</span></div>
+  <div class="tira"><span>CHIMBITAS 400 ▸ {esc(it["n"].upper())} ▸ MÁLAGA · SANTANDER ▸ {ANIO}</span></div>
 </div>
 <div class="cuerpo">
   <div class="copia{ancha}"><img src="{BASE}/img/{esc(it["img"])}.jpg">{marca}<span class="pie">{esc(it["n"])}</span></div>

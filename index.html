@@ -1658,7 +1658,7 @@ main section.cat{border-top:0}
     <div class="regla"><h3>Entrega</h3><p>Entre 1 y 2 semanas, por link en la nube. El link dura 7 días: descarga tus fotos apenas llegue. Si en una semana no eliges tus fotos, las elijo yo para no retrasarte.</p></div>
     <div class="regla"><h3>Edición</h3><p>Las sesiones llevan retoque de piel y ajuste fino de luz y color. Los eventos llevan corrección general; retoques avanzados se cotizan aparte.</p></div>
     <div class="regla"><h3>Horas extra</h3><p>En sesiones la base es de 3 horas y cada hora adicional vale $30.000.</p></div>
-    <div class="regla"><h3>Fuera de Málaga</h3><p>Los precios son para el casco urbano de Málaga. Para veredas, alrededores u otros municipios se cobra aparte el transporte y los viáticos, según el lugar. Si el viaje pasa de 2 horas (solo ida), se suman $50.000 por desplazamiento. Solo los paquetes que dicen «transporte incluido» o «viáticos incluidos» ya lo traen.</p></div>
+    <div class="regla"><h3>Fuera de Málaga</h3><p>Los precios son para el casco urbano de Málaga. Para veredas, alrededores u otros municipios se cobra aparte el transporte y los viáticos, según el lugar. Si el viaje pasa de 2 horas (solo ida), se suman $50.000 por desplazamiento. El transporte no va incluido en ningún paquete.</p></div>
     <div class="regla"><h3>Letras y letrero</h3><p>El letrero o las letras se incluyen como alquiler. El transporte hasta el lugar del evento se cobra aparte.</p></div>
     <div class="regla"><h3>Cambios de fecha</h3><p>La reserva no se devuelve, pero puedes reagendar una vez. Una segunda reprogramación se cobra como sesión nueva.</p></div>
     <div class="regla"><h3>Archivos RAW</h3><p>Por lo general no se entregan. Si los necesitas, se cobran aparte.</p></div>
@@ -1746,8 +1746,8 @@ const CATS = [
   {img:"grad_nino", n:"Grados Bucaramanga", t:"Solo fotografía", p:"$120.000", por:"Por persona", inc:["7 fotografías editadas en digital","Cobertura de la ceremonia","Fotos antes o después, con calma"], pdf:"pdf/Grados_Bucaramanga.pdf?v=10"}
  ], nota:"Dron y letrero PROM 2026 solo en el Grado Completo Plus y los de estola, con el grupo completo: 20 graduandos o más y todos con el paquete pago completo. Si el grupo no se completa, o en los paquetes de $115.000 o menos, van solo las gafas. El letrero es alquiler: su transporte hasta el lugar y los viáticos fuera de Málaga se cobran aparte."},
  {id:"deportivo", nav:"Deportes", titulo:"Deportes y carreras", linea:"Los corredores compran sus fotos en línea, encontrándose por reconocimiento de rostro.", tipo:"copias", items:[
-  {img:"runningh", n:"Paquete Deportivo", t:"Fotografía + video", p:"$780.000", inc:["50 fotografías base del evento","Video tipo reel (1–2 min)","Dron para tomas aéreas","Transporte incluido, 2 encargados","Venta individual online con reconocimiento de rostro"], pdf:"pdf/Paquete_Deportivo_Reel_Dron_50_fotos.pdf"},
-  {img:"running", n:"Fotografía Deportiva", t:"Solo fotografía", p:"$450.000", inc:["50 fotografías base editadas","Transporte incluido","Venta individual online con reconocimiento de rostro"], pdf:"pdf/Fotografia_Deportiva_50_fotos.pdf"},
+  {img:"runningh", n:"Paquete Deportivo", t:"Fotografía + video", p:"$780.000", inc:["50 fotografías base del evento","Video tipo reel (1–2 min)","Dron para tomas aéreas","2 encargados","Venta individual online con reconocimiento de rostro"], pdf:"pdf/Paquete_Deportivo_Reel_Dron_50_fotos.pdf"},
+  {img:"running", n:"Fotografía Deportiva", t:"Solo fotografía", p:"$450.000", inc:["50 fotografías base editadas","Venta individual online con reconocimiento de rostro"], pdf:"pdf/Fotografia_Deportiva_50_fotos.pdf"},
   {img:"runningd", n:"Video Cámara + Dron", t:"Solo video", p:"$350.000", inc:["Reel de 1–2 min con cámara y dron","Tomas aéreas y en tierra","Entrega en 4K"], pdf:"pdf/Video_Camara_y_Dron.pdf"}
  ]},
  {id:"impresiones", nav:"Impresiones", titulo:"Impresiones y retablos", linea:"Colores vivos y acabado premium, para colgar o regalar.", tipo:"tamanos",
@@ -1837,7 +1837,7 @@ function copias(c){
       ${claves(it, c.id)}${cajaPrecio(it)}${impresas(it, c.id)}<div class="detalle">${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}${it.inc ? `<div class="incluye">Incluye</div>${lista(it.inc)}` : ""}${it.reg ? `<div class="incluye reg">Beneficios incluidos</div><ul class="reg">${it.reg.map(r => `<li>${esc(r[0])}${r[1] ? ` <small>(valor ${pesos(r[1])})</small>` : ""}</li>`).join("")}</ul>` : ""}</div><button type="button" class="ver-mas" hidden>Ver más</button>
       <div class="acciones">
         <a class="btn btn-ambar" href="${waLink(it.n, it.p)}" target="_blank" rel="noopener">${icoWA}Lo quiero</a>
-        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=25" target="_blank" rel="noopener">Ver PDF</a>` : ""}
+        ${it.img && !it.nopdf ? `<a class="btn btn-linea" href="pdf/${slug(it.n)}.pdf?v=26" target="_blank" rel="noopener">Ver PDF</a>` : ""}
       </div>
     </article>`).join("")}</div>${c.items.length > 1 ? `<button class="mas" type="button" aria-label="Ver más opciones">${FLECHA}</button>` : ""}</div>`
     + (c.nota ? `<p class="aviso">${esc(c.nota)}</p>` : "")
@@ -2077,7 +2077,7 @@ if (RESENAS.length) {
     const ruta = a.getAttribute("href").split("?")[0], slugPdf = ruta.replace(/^pdf\//, "").replace(/\.pdf$/, "");
     const card = a.closest(".copia");
     tit.textContent = card ? card.querySelector("h3").textContent : "Paquete";
-    img.src = `pdf/ver/${slugPdf}.webp?v=25`;
+    img.src = `pdf/ver/${slugPdf}.webp?v=26`;
     desc.href = a.getAttribute("href");
     const btn = card && card.querySelector(".btn-ambar"); wa.href = btn ? btn.href : "https://wa.me/573133469261";
     hoja.classList.add("abierta"); document.body.style.overflow = "hidden"; abierta = true;
